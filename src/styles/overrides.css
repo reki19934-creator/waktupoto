@@ -1,0 +1,923 @@
+/* @part overrides.css — intentional late refinements: Rapian terakhir, dialog, dashboard/table, invoice and print (original lines 5077-5803). */
+
+/* ==========================================================================
+   Rapian terakhir — Paket, detail Layanan, dan Dashboard.
+   Aturan ini sengaja di akhir: menyatukan pola yang sudah ada tanpa
+   menghapus blok lama yang masih dipakai halaman lain.
+   ========================================================================== */
+
+/* ---------- filter pill: satu baris, bisa digeser di layar sempit ---------- */
+
+.pf-page--paket .filter-nav,
+.pf-page--layanan-detail .filter-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 4px;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pf-page--paket .filter-nav::-webkit-scrollbar,
+.pf-page--layanan-detail .filter-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pf-page--paket .filter-nav .chip,
+.pf-page--layanan-detail .filter-nav .chip {
+  flex: none;
+  scroll-snap-align: start;
+  white-space: nowrap;
+}
+
+/* ---------- halaman Paket ---------- */
+
+.pf-page--paket .page-head {
+  align-items: flex-end;
+}
+
+.pf-page--paket .page-head > div {
+  min-inline-size: 0;
+}
+
+.pf-page--paket .page-title,
+.pf-page--layanan-detail .page-title,
+.pf-page--layanan-detail .section-heading {
+  text-wrap: balance;
+}
+
+.pf-page--paket .page-sub,
+.pf-page--layanan-detail .info-hero__lead,
+.pf-page--layanan-detail .panel__note {
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+}
+
+.pf-page--paket .pkg-cartbar {
+  min-block-size: 64px;
+  padding: 14px 20px;
+  gap: 10px 20px;
+}
+
+.pf-page--paket .pkg-cartbar p {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-page--paket .pkg-added {
+  margin-block: 6px 18px;
+}
+
+.pf-page--paket .wf-package-grid {
+  align-items: stretch;
+}
+
+.pf-page--paket .wf-package__foot strong {
+  flex: 0 0 auto;
+}
+
+.pf-page--paket .wf-package__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-page--paket .wf-package__actions .wf-btn {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 700px) {
+  .pf-page--paket .wf-package__actions {
+    inline-size: 100%;
+  }
+}
+
+.pf-page--paket .pkg-notes {
+  margin-block-start: 40px;
+}
+
+.pf-page--paket .pkg-notes .panel {
+  padding: 24px;
+}
+
+/* ---------- detail Layanan ---------- */
+
+.pf-page--layanan-detail .info-hero {
+  align-items: center;
+}
+
+.pf-page--layanan-detail .info-hero__img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 560px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pf-page--layanan-detail .info-hero__copy .panel__actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pf-page--layanan-detail .panel {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.pf-page--layanan-detail .info-points {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px 28px;
+}
+
+.pf-page--layanan-detail .info-points li {
+  padding-block-start: 14px;
+}
+
+.pf-page--layanan-detail .info-points strong {
+  display: block;
+  margin-block-end: 4px;
+  font-family: var(--wf-display);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.pf-page--layanan-detail .info-related ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.pf-page--layanan-detail .info-related a {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  text-decoration: none;
+}
+
+.pf-page--layanan-detail .info-related img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.pf-page--layanan-detail .info-related__name {
+  font-family: var(--wf-display);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* ---------- dialog: area judul melekat saat isi digulir ---------- */
+
+.modal__form,
+.modal__body {
+  scrollbar-gutter: stable;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.checkout__dialoghead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--bg);
+  padding-block-end: 12px;
+  margin-block-end: 4px;
+}
+
+/* ---------- dashboard ---------- */
+
+.dash .page-head {
+  gap: 12px 20px;
+}
+
+.dash .page-title {
+  font-size: clamp(32px, 3vw, 42px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.dash .page-sub {
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+}
+
+.dash .row-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dash__side {
+  padding: 16px;
+}
+
+.dash__link {
+  border-radius: 12px;
+}
+
+.dash__link .count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 22px;
+  min-block-size: 22px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash .panel {
+  border-radius: var(--radius-card);
+}
+
+.dash .panel__title {
+  font-size: 20px;
+}
+
+.dash .field-grid {
+  gap: 14px 18px;
+}
+
+.dash input,
+.dash textarea,
+.dash select {
+  min-block-size: var(--control-h);
+}
+
+.dash .empty-state {
+  background: var(--bg);
+}
+
+/* Tabel: konteks gulir sendiri, header melekat, dan kartu pada layar sempit. */
+.table-wrap {
+  container: table / inline-size;
+  max-block-size: min(520px, 72vh);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--bg-secondary);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table .row-actions {
+  gap: 10px 14px;
+}
+
+.table .proof-thumb {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+/* Kartu tabel mengikuti alur halaman; batas tinggi hanya dipakai saat masih berbentuk tabel. */
+@media (max-width: 700px) {
+  .table-wrap {
+    max-block-size: none;
+  }
+}
+
+/* Kartu hanya untuk ruang sempit; di dashboard meja tetap berbentuk tabel penuh. */
+@container table (width < 480px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    margin-block-end: 12px;
+    padding: 4px 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+  }
+
+  .table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .table th,
+  .table td {
+    border: 0;
+    padding: 9px 14px;
+  }
+
+  .table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--bg-secondary);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .table td::before,
+  .table tbody th::before {
+    content: attr(data-label) ": ";
+    display: block;
+    margin-block-end: 2px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+/* ---------- dashboard: filter, ringkasan, dan status tambahan ---------- */
+
+.field__hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.badge--ditolak {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  color: #c20000;
+}
+
+[data-theme="dark"] .badge--ditolak {
+  color: #ff7a7a;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+  gap: 14px 18px;
+  align-items: end;
+  margin-block-end: 18px;
+}
+
+.filter-bar__search input {
+  min-width: 0;
+}
+
+/* Delapan KPI dirapikan jadi 4 kolom × 2 baris, bukan menumpuk ke bawah. */
+.overview__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-block-end: 16px;
+}
+
+.overview__stats .stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-inline-size: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+.overview__stats .stat__value {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.overview__stats .stat__label {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Toggle preferensi memakai kontrol asli agar tetap bisa diketuk/dibaca pembaca layar. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  cursor: pointer;
+}
+
+.switch input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  inline-size: 48px;
+  block-size: 26px;
+  min-block-size: 26px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  background: var(--bg-secondary);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.switch input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.switch input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.switch input[type="checkbox"]:checked::before {
+  transform: translateX(22px);
+  background: #fff;
+}
+
+.switch input[type="checkbox"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- template pesan ---------- */
+
+.template-help,
+.template-preview {
+  max-inline-size: none;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list code {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.template-preview textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+/* ---------- invoice A4 ---------- */
+
+.invoice-page {
+  max-inline-size: 960px;
+}
+
+.invoice-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-block-end: 20px;
+}
+
+.invoice-sheet {
+  max-inline-size: 210mm;
+  margin-inline: auto;
+  padding: 32px;
+  background: #fff;
+  color: #16161a;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+
+.invoice-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: 18px;
+  border-block-end: 2px solid #16161a;
+}
+
+.invoice-sheet__brand {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.invoice-sheet__tagline {
+  color: #5c5c66;
+  font-size: 13px;
+}
+
+.invoice-sheet__title {
+  text-align: right;
+}
+
+.invoice-sheet__title h1 {
+  font-size: 30px;
+  letter-spacing: 0.08em;
+}
+
+.invoice-sheet__title p {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.invoice-sheet__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px 24px;
+  margin: 20px 0 0;
+}
+
+.invoice-sheet__meta dt {
+  color: #6b6b76;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invoice-sheet__meta dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.invoice-sheet__block {
+  margin-block-start: 26px;
+}
+
+.invoice-sheet__block h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-block-end: 10px;
+}
+
+.invoice-sheet__block address {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-style: normal;
+  font-size: 14px;
+}
+
+.invoice-sheet__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.invoice-sheet__table th,
+.invoice-sheet__table td {
+  padding: 10px 8px;
+  border-block-end: 1px solid #d8d8de;
+  text-align: left;
+  vertical-align: top;
+}
+
+.invoice-sheet__table th {
+  background: #f2f2f5;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.invoice-sheet__table th:last-child,
+.invoice-sheet__table td:last-child {
+  text-align: right;
+}
+
+.invoice-sheet__table-wrap {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  container: invoice-table / inline-size;
+}
+
+@container invoice-table (width < 480px) {
+  .invoice-sheet__table,
+  .invoice-sheet__table thead,
+  .invoice-sheet__table tbody,
+  .invoice-sheet__table tr,
+  .invoice-sheet__table th,
+  .invoice-sheet__table td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .invoice-sheet__table thead {
+    display: none;
+  }
+
+  .invoice-sheet__table tr {
+    padding-block: 8px;
+    border-block-end: 1px solid #d8d8de;
+  }
+
+  .invoice-sheet__table td {
+    border: 0;
+    padding: 3px 0;
+    text-align: start;
+  }
+
+  .invoice-sheet__table td::before {
+    content: attr(data-label) ': ';
+    display: block;
+    color: #6b6b70;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+.invoice-sheet__totals {
+  inline-size: min(100%, 340px);
+  margin: 20px 0 0 auto;
+  font-size: 14px;
+}
+
+.invoice-sheet__totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+}
+
+.invoice-sheet__totals .invoice-sheet__grand {
+  border-block-start: 2px solid #16161a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.invoice-sheet__block p {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.invoice-sheet__log {
+  margin: 0;
+  padding-inline-start: 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.invoice-sheet__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-block-start: 42px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid #d8d8de;
+  font-size: 13px;
+}
+
+.invoice-sheet__foot strong {
+  display: block;
+  margin-block-start: 32px;
+}
+
+/* Rapian mobile: kontrol berbentuk tombol cukup besar untuk disentuh,
+   tetapi tetap ringkas karena ukuran teks tidak ikut membesar. */
+@media (max-width: 900px) {
+  .skip-link,
+  .gnav__logo,
+  .gnav__toggle {
+    min-block-size: 44px;
+  }
+
+  .gnav__toggle {
+    min-inline-size: 44px;
+  }
+}
+
+@media (max-width: 833px) {
+  .gnav__menu a {
+    padding-block: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-sheet {
+    padding: 20px;
+  }
+
+  .invoice-sheet__title {
+    text-align: left;
+  }
+
+  .wf-btn,
+  .btn {
+    min-block-size: 44px;
+  }
+
+  .wf-package__num,
+  .pd-eyebrow,
+  .pf-page .pd-eyebrow,
+  .project-grid .cat-card__body .pd-eyebrow,
+  .home-cards .cat-card__body .pd-eyebrow {
+    font-size: 11px;
+  }
+
+  .chip,
+  .icon-action,
+  .icon-btn,
+  .image-upload__remove,
+  .link-inline,
+  .switch,
+  .login__switch,
+  .wf-cta__mail,
+  .footer__col a,
+  .footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .link-inline,
+  .footer__col a,
+  .footer__legal a,
+  .wf-cta__mail {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+
+/* Semua halaman: proporsi lebih kecil dan rapat di ponsel, tanpa mengecilkan
+   teks isi di bawah 11px. */
+@media (max-width: 560px) {
+  .wf-hero__title {
+    font-size: 38px;
+  }
+
+  .wf-h2,
+  .wf-sech .wf-h2,
+  .wf-process__head .wf-h2,
+  .wf-words__head .wf-h2 {
+    font-size: 30px;
+    line-height: 1.05;
+  }
+
+  .wf-services__title,
+  .wf-svc__head h3 {
+    font-size: 32px;
+  }
+
+  .wf-score__num {
+    font-size: 36px;
+  }
+
+  .wf-cta__title {
+    font-size: 36px;
+  }
+
+  .wf-about {
+    padding: 7vh var(--wf-pad);
+  }
+
+  .wf-work,
+  .wf-packages,
+  .wf-process,
+  .wf-words {
+    padding: 8vh var(--wf-pad);
+  }
+
+  .wf-services {
+    padding: 8vh var(--wf-pad) 0;
+  }
+
+  .wf-cta {
+    padding: 9vh var(--wf-pad);
+  }
+
+  .wf-pair {
+    gap: 4vh;
+  }
+
+  .wf-sech .wf-btn {
+    margin-block-start: 14px;
+  }
+
+  .pf-page .page-title {
+    font-size: 30px;
+  }
+
+  .pf-page .section-heading {
+    font-size: 26px;
+  }
+
+  .pf-page .pd-title,
+  .pf-page--detail .pd-title {
+    font-size: 32px;
+  }
+
+  .pf-page .tile__title {
+    font-size: 24px;
+  }
+
+  .pf-page .cat-card__body h3,
+  .pf-page .pkg-card__title {
+    font-size: 20px;
+  }
+
+  .page-head {
+    margin-block-end: 20px;
+  }
+
+  p.page-sub a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Cetak/simpan PDF: hanya kertas invoice yang tersisa, ukuran A4. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .gnav,
+  .footer,
+  .dash__side,
+  .invoice-toolbar,
+  .notice,
+  .filter-bar,
+  .btn {
+    display: none !important;
+  }
+
+  .dash {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dash__content,
+  .dash .page,
+  .invoice-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .invoice-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #000;
+    background: #fff;
+  }
+
+  .invoice-sheet__block,
+  .invoice-sheet__totals,
+  .invoice-sheet__foot {
+    break-inside: avoid;
+  }
+
+  .invoice-sheet__head {
+    break-after: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}
+

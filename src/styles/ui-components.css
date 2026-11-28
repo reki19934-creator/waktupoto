@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Gaya untuk komponen bersama yang diekstrak dari halaman dashboard.
+   Diimpor setelah global.css dari main.jsx agar tidak mengubah urutan CSS lama.
+   ========================================================================== */
+
+.icon {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  vertical-align: -0.14em;
+}
+
+.icon-btn .icon,
+.btn .icon {
+  vertical-align: -0.16em;
+}
+
+/* Aksi tabel: ikon saja, tanpalabel teks. Nama tetap ada di aria-label/title. */
+.icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-action:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.icon-action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.icon-action--danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+
+.icon-action--danger:hover {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.icon-action--primary {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.search-input {
+  position: relative;
+  display: block;
+}
+
+.search-input .icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-input input {
+  padding-inline-start: 34px;
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .page-head__actions {
+    inline-size: 100%;
+  }
+}
+
+/* Tabel: lebar penuh area dashboard + garis grid yang konsisten di tema terang/gelap. */
+.dash .page {
+  max-inline-size: none;
+}
+
+.table-wrap {
+  border: 1px solid var(--border);
+}
+
+.table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+/* Garis hanya saat masih berbentuk tabel; mode kartu tetap memakai border per kartu. */
+@container table (width >= 480px) {
+  .table {
+    min-inline-size: 720px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 14px;
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    border-inline-end: 0;
+  }
+}
+
+/* ---------- unggah gambar ---------- */
+
+.image-upload {
+  display: grid;
+  gap: 10px;
+  margin-block: 4px 12px;
+}
+
+.image-upload--full {
+  grid-column: 1 / -1;
+}
+
+.image-upload__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.image-upload__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.image-upload__controls .field__hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.image-upload__previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.image-upload__preview {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  aspect-ratio: 4 / 3;
+}
+
+.image-upload__preview img,
+.image-upload__preview video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.image-upload__remove {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- filter tanggal ---------- */
+
+.date-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+}
+
+.date-range legend {
+  padding: 0 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.date-range .field {
+  margin: 0;
+}
+
+.date-range .field input {
+  min-height: 38px;
+}
+
+.date-range__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.date-range__presets .chip {
+  cursor: pointer;
+}
+
+.date-range__clear {
+  align-self: end;
+  margin-inline-start: auto;
+}
+
+/* ---------- kalender ---------- */
+
+.cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 16px;
+}
+
+.cal-head__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.cal-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cal-weekdays {
+  margin-block-end: 6px;
+}
+
+.cal-weekdays span {
+  padding: 6px 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cal-day {
+  min-height: 92px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cal-day:hover {
+  border-color: var(--accent);
+}
+
+.cal-day--muted {
+  opacity: 0.42;
+}
+
+.cal-day--today {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cal-day--selected {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-secondary));
+}
+
+.cal-day__num {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cal-day__dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block-start: 8px;
+}
+
+.cal-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+}
+
+.cal-dot--order { background: var(--accent); }
+.cal-dot--expense { background: var(--danger); }
+.cal-dot--event { background: #8e5bd6; }
+
+.cal-agenda {
+  margin-block-start: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+}
+
+.cal-agenda h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.cal-agenda ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal-agenda li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.cal-agenda__kind {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cal-agenda__kind--expense {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.cal-agenda__kind--event {
+  background: color-mix(in srgb, #8e5bd6 16%, transparent);
+  color: #8e5bd6;
+}
+
+@media (max-width: 560px) {
+  .cal-head {
+    flex-wrap: wrap;
+  }
+
+  .cal-weekdays,
+  .cal-grid {
+    gap: 4px;
+  }
+
+  .cal-weekdays span {
+    padding: 4px 2px;
+    font-size: 11px;
+  }
+
+  .cal-day {
+    min-height: 56px;
+    padding: 4px;
+    border-radius: 8px;
+  }
+
+  .cal-day__num {
+    font-size: 12px;
+  }
+
+  .cal-day__dots {
+    gap: 3px;
+    margin-block-start: 4px;
+  }
+
+  .cal-day__dots .cal-dot:nth-child(n + 3) {
+    display: none;
+  }
+}

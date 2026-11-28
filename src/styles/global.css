@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Waktu Foto — global stylesheet
+   Dasar dashboard memakai token netral; halaman publik memakai cakupan `.wf-*`
+   dan `.pf-*` dengan palet editorial yang sama.
+
+   Import hub: partials are imported in the exact original cascade order.
+   Do not reorder these imports — later partials intentionally refine earlier
+   ones (dialog, table-wrap, dark badges, "Rapian terakhir", responsive rules).
+   ========================================================================== */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./dashboard.css";
+@import "./public-core.css";
+@import "./responsive.css";
+@import "./public.css";
+@import "./public-pages.css";
+@import "./overrides.css";
+@import "./dashboard-late.css";

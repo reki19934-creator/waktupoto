@@ -1,0 +1,93 @@
+/* @part dashboard.css — login-gated dashboard shell, nav and links (original lines 1895-1981). */
+
+/* ---------- dashboard (perlu login) ---------- */
+
+/* Dashboard memakai seluruh lebar layar. Sidebar tetap ringkas, konten mengambil sisa ruang. */
+.dash {
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding: 32px clamp(16px, 2.2vw, 32px) 80px;
+  display: grid;
+  grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
+  gap: clamp(20px, 2.2vw, 36px);
+  align-items: start;
+}
+
+.dash__side {
+  position: sticky;
+  top: 68px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.dash__user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash__user-name {
+  font-weight: 600;
+}
+
+.dash__user-email {
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.dash__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.dash__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.dash__link:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  text-decoration: none;
+}
+
+.dash__link[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.dash__link[aria-current="page"] .count-badge {
+  background: #fff;
+  color: var(--accent);
+}
+
+.dash__signout {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.dash__content {
+  min-width: 0;
+}
+
+.dash__content .page {
+  max-inline-size: none;
+  margin-inline: 0;
+  padding: 0;
+}
+
