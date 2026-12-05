@@ -733,3 +733,151 @@
     min-height: 360px;
   }
 }
+
+@media (max-width: 560px) {
+  .modal__form {
+    padding: 12px;
+  }
+
+  .checkout__dialoghead .modal__title {
+    margin-block-end: 8px;
+    font-size: 18px;
+  }
+
+  .checkout__form {
+    display: grid;
+    gap: 10px;
+  }
+
+  .checkout__form > .panel,
+  .checkout__form > .checkout__summary {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .checkout__form .panel__title {
+    margin-block-end: 8px;
+    font-size: 16px;
+  }
+
+  .checkout__form .panel__note {
+    margin-block-end: 8px;
+    font-size: 12px;
+  }
+
+  .bag-list {
+    gap: 8px;
+  }
+
+  .bag-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 6px 9px;
+  }
+
+  .bag-item__img {
+    width: 48px;
+    height: 48px;
+    border-radius: 7px;
+  }
+
+  .bag-item__name,
+  .bag-item__price {
+    font-size: 13px;
+  }
+
+  .bag-item__qty {
+    gap: 4px;
+    margin-block-start: 4px;
+    font-size: 12px;
+  }
+
+  .bag-item__qty input {
+    inline-size: 60px;
+    padding-inline: 8px;
+  }
+
+  .bag-item__qty .link-btn {
+    font-size: 12px;
+  }
+
+  .addon-list {
+    gap: 8px;
+    margin-block-start: 8px;
+  }
+
+  .addon-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .addon-item__info {
+    grid-column: 1 / -1;
+  }
+
+  .addon-item__label {
+    font-size: 13px;
+  }
+
+  .addon-item__price {
+    margin-block-start: 0;
+    font-size: 12px;
+  }
+
+  .addon-item__qty {
+    grid-column: 1;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .addon-item__qty input {
+    inline-size: 64px;
+    padding-inline: 8px;
+  }
+
+  .addon-item__total {
+    grid-column: 2;
+    min-inline-size: max-content;
+    font-size: 13px;
+  }
+
+  .bank {
+    margin-block-end: 10px;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .bank__number {
+    font-size: 20px;
+  }
+
+  .bank__amount {
+    gap: 8px;
+    margin-block-start: 8px;
+    padding-block-start: 8px;
+    font-size: 12px;
+  }
+
+  .bank__amount strong {
+    font-size: 15px;
+  }
+
+  .checkout__summary .summary {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .checkout__summary .summary__total {
+    padding-block-start: 8px;
+    font-size: 15px;
+  }
+
+  .checkout__form > .btn {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
