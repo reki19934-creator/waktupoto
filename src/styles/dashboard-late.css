@@ -1164,3 +1164,85 @@
     font-size: 11px;
   }
 }
+
+.linktree-admin__form .field-grid {
+  gap: 12px 16px;
+}
+
+.linktree-admin__active {
+  align-self: end;
+  min-block-size: 44px;
+  margin: 0;
+}
+
+.linktree-admin__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linktree-admin__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.linktree-admin__info {
+  display: grid;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+.linktree-admin__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.linktree-admin__info > a {
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.linktree-admin__info p,
+.linktree-admin__info small {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.linktree-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.main.main--linktree {
+  padding-block-start: 0;
+}
+
+@media (max-width: 560px) {
+  .linktree-admin__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .linktree-admin__actions {
+    justify-content: flex-start;
+  }
+
+  .linktree-admin__form .field-grid {
+    gap: 10px;
+  }
+}

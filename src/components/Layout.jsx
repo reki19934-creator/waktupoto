@@ -2,9 +2,11 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import GlobalNav from './GlobalNav.jsx'
 import Footer from './Footer.jsx'
+import { PUBLIC_PATHS as P } from '../routes/paths.js'
 
 export default function Layout() {
   const { pathname, hash } = useLocation()
+  const isLinktree = pathname === P.linktree
 
   // Mulai setiap halaman dari atas; bila ada #paket, arahkan ke kartu paket itu.
   useEffect(() => {
@@ -23,11 +25,11 @@ export default function Layout() {
       <a className="skip-link" href="#main">
         Lompat ke konten
       </a>
-      <GlobalNav />
-      <main id="main" className={`main${pathname === '/' ? ' main--home' : ''}`}>
+      {!isLinktree && <GlobalNav />}
+      <main id="main" className={`main${pathname === '/' ? ' main--home' : ''}${isLinktree ? ' main--linktree' : ''}`}>
         <Outlet />
       </main>
-      <Footer />
+      {!isLinktree && <Footer />}
     </div>
   )
 }

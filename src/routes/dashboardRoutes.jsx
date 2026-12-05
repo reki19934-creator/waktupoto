@@ -10,6 +10,7 @@ import ServiceAdmin from '../pages/ServiceAdmin.jsx'
 import ProductAdmin from '../pages/ProductAdmin.jsx'
 import ProjectAdmin from '../pages/ProjectAdmin.jsx'
 import Templates from '../pages/Templates.jsx'
+import LinktreeAdmin from '../pages/LinktreeAdmin.jsx'
 import Profile from '../pages/Profile.jsx'
 import Settings from '../pages/Settings.jsx'
 import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P } from './paths.js'
@@ -25,6 +26,7 @@ export const dashboardRoutes = [
   { path: D.services, element: <ServiceAdmin /> },
   { path: D.packages, element: <ProductAdmin /> },
   { path: D.projects, element: <ProjectAdmin /> },
+  { path: D.linktree, element: <LinktreeAdmin /> },
   { path: D.templates, element: <Templates /> },
   { path: D.profile, element: <Profile /> },
   { path: D.settings, element: <Settings /> },

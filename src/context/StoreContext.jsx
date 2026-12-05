@@ -4,6 +4,7 @@ import { prepareAssets, withAssetUrls } from '../lib/assets.js'
 import { DEFAULT_PRODUCTS, PACKAGE_IDS, formatPrice } from '../data/products.js'
 import { DEFAULT_PROJECTS } from '../data/projects.js'
 import { DEFAULT_CATEGORIES } from '../data/categories.js'
+import { DEFAULT_LINKTREE_LINKS } from '../data/linktree.js'
 import { DEFAULT_TEMPLATES } from '../data/templates.js'
 import {
   DEFAULT_CLIENTS,
@@ -155,6 +156,7 @@ export function StoreProvider({ children }) {
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
   const [projects, setProjects] = useState([])
+  const [linktreeLinks, setLinktreeLinks] = useState(DEFAULT_LINKTREE_LINKS)
   const [cart, setCart] = useState(readCart)
   const [profile, setProfile] = useState(DEFAULT_PROFILE)
   const [settings, setSettingsState] = useState(withAssetUrls(DEFAULT_SETTINGS))
@@ -183,7 +185,7 @@ export function StoreProvider({ children }) {
     }
 
     const userId = session.user.id
-    const [orderRes, clientRes, expenseRes, templateRes, settingsRes, profileRes] =
+    const [orderRes, clientRes, expenseRes, templateRes, settingsRes, profileRes, linktreeRes] =
       await Promise.all([
         supabase.from('orders').select('data').order('created_at', { ascending: false }),
         supabase.from('clients').select('data').order('name'),
@@ -191,6 +193,7 @@ export function StoreProvider({ children }) {
         supabase.from('templates').select('data').order('type'),
         supabase.from('app_settings').select('data').eq('id', 1).maybeSingle(),
         supabase.from('profiles').select('data').eq('id', userId).maybeSingle(),
+        supabase.from('linktree_links').select('*').order('sort_order').order('id'),
       ])
 
     const privateTables = [
@@ -209,6 +212,9 @@ export function StoreProvider({ children }) {
       setSettingsState(withAssetUrls(settingsRes.data.data ?? DEFAULT_SETTINGS))
     }
 
+    if (linktreeRes.error) logError('linktree_links', linktreeRes.error)
+    else setLinktreeLinks(linktreeRes.data ?? [])
+
     if (profileRes.error) logError('profiles', profileRes.error)
     else if (profileRes.data?.data) setProfile(profileRes.data.data)
     else {
@@ -225,16 +231,23 @@ export function StoreProvider({ children }) {
     let active = true
 
     async function loadAll() {
-      const [productRes, categoryRes, projectRes] = await Promise.all([
+      const [productRes, categoryRes, projectRes, linktreeRes] = await Promise.all([
         supabase.from('products').select('data').order('sort_order'),
         supabase.from('categories').select('data').order('sort_order'),
         supabase.from('projects').select('data').order('sort_order'),
+        supabase.from('linktree_links').select('*').order('sort_order').order('id'),
       ])
 
       if (active) {
         if (productRes.error) logError('products', productRes.error)
         if (categoryRes.error) logError('categories', categoryRes.error)
         if (projectRes.error) logError('projects', projectRes.error)
+        if (linktreeRes.error) {
+          logError('linktree_links', linktreeRes.error)
+          setLinktreeLinks(DEFAULT_LINKTREE_LINKS)
+        } else {
+          setLinktreeLinks(linktreeRes.data ?? [])
+        }
         setProducts(asList(productRes.data, DEFAULT_PRODUCTS))
         setCategories(asList(categoryRes.data, DEFAULT_CATEGORIES))
         setProjects(asList(projectRes.data, DEFAULT_PROJECTS))
@@ -590,6 +603,40 @@ export function StoreProvider({ children }) {
     return !error
   }, [])
 
+  const saveLinktreeLink = useCallback(async (link) => {
+    const payload = {
+      title: String(link.title ?? '').trim(),
+      url: String(link.url ?? '').trim(),
+      description: String(link.description ?? '').trim(),
+      is_active: Boolean(link.is_active),
+      sort_order: Math.max(0, Number(link.sort_order) || 0),
+      updated_at: new Date().toISOString(),
+    }
+    const request = link.id
+      ? supabase.from('linktree_links').update(payload).eq('id', link.id)
+      : supabase.from('linktree_links').insert(payload)
+    const { data, error } = await request.select('*').single()
+    if (error) {
+      logError('linktree_links', error)
+      throw error
+    }
+    setLinktreeLinks((prev) =>
+      [...prev.filter((item) => item.id !== data.id), data].sort(
+        (a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id),
+      ),
+    )
+    return data
+  }, [])
+
+  const deleteLinktreeLink = useCallback(async (id) => {
+    const { error } = await supabase.from('linktree_links').delete().eq('id', id)
+    if (error) {
+      logError('linktree_links', error)
+      throw error
+    }
+    setLinktreeLinks((prev) => prev.filter((link) => link.id !== id))
+  }, [])
+
   const resetAll = useCallback(async () => {
     const clears = await Promise.all([
       supabase.from('products').delete().neq('id', ''),
@@ -742,6 +789,7 @@ export function StoreProvider({ children }) {
     products,
     categories,
     projects,
+    linktreeLinks,
     cart,
     cartLines,
     cartCount,
@@ -781,6 +829,8 @@ export function StoreProvider({ children }) {
     setProfile: saveProfile,
     setSettings,
     saveHeroSlides,
+    saveLinktreeLink,
+    deleteLinktreeLink,
   }
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

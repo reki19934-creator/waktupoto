@@ -10,6 +10,7 @@ const columnsFor = (categories) => [
       { label: 'Acara', to: '/proyek' },
       { label: 'Paket', to: '/paket' },
       { label: 'Layanan', to: '/kategori' },
+      { label: 'Linktree', to: '/linktree' },
     ],
   },
   {

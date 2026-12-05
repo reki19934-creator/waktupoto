@@ -7,6 +7,7 @@ export const PUBLIC_PATHS = Object.freeze({
   categories: '/kategori',
   categoryDetail: '/kategori/:slug',
   packages: '/paket',
+  linktree: '/linktree',
   login: '/login',
 })
 
@@ -20,6 +21,7 @@ export const DASHBOARD_PATHS = Object.freeze({
   services: 'layanan',
   packages: 'paket',
   projects: 'proyek',
+  linktree: 'linktree',
   templates: 'templates',
   profile: 'profile',
   settings: 'settings',
