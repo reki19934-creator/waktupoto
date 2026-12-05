@@ -26,20 +26,6 @@ export const DEFAULT_SETTINGS = {
       image: '/Desain%20tanpa%20judul.png',
       video: '',
     },
-    {
-      id: 'hero-photobooth-wedding-2',
-      label: 'Photobooth Wedding',
-      to: '/kategori/photobooth',
-      image: '/fvgdg.png',
-      video: '',
-    },
-    {
-      id: 'hero-photobooth-wedding-3',
-      label: 'Photobooth Wedding',
-      to: '/kategori/photobooth',
-      image: '/sdfsdfs.png',
-      video: '',
-    },
   ],
 }
 
