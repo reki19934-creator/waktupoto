@@ -2,11 +2,12 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import GlobalNav from './GlobalNav.jsx'
 import Footer from './Footer.jsx'
-import { PUBLIC_PATHS as P } from '../routes/paths.js'
+import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P } from '../routes/paths.js'
 
 export default function Layout() {
   const { pathname, hash } = useLocation()
   const isLinktree = pathname === P.linktree
+  const isDashboard = pathname === D.root || pathname.startsWith(`${D.root}/`)
 
   // Mulai setiap halaman dari atas; bila ada #paket, arahkan ke kartu paket itu.
   useEffect(() => {
@@ -21,7 +22,7 @@ export default function Layout() {
   }, [pathname, hash])
 
   return (
-    <div className="app">
+    <div className={`app${isDashboard ? ' app--dashboard' : ''}`}>
       <a className="skip-link" href="#main">
         Lompat ke konten
       </a>

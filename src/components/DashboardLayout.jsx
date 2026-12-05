@@ -1,5 +1,7 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext.jsx'
+import Icon from './Icon.jsx'
 import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P } from '../routes/paths.js'
 
 // Tiap jenis konten punya menu sendiri: layanan, paket, dan Acara tidak digabung.
@@ -42,9 +44,23 @@ const NAV_GROUPS = [
 export default function DashboardLayout() {
   const { auth, logout, orders, settings } = useStore()
   const navigate = useNavigate()
+  const location = useLocation()
+  const mobileMenuRef = useRef(null)
   const pending = settings.notifications
     ? orders.filter((order) => order.status === 'Menunggu').length
     : 0
+  const currentMenuItem = NAV_GROUPS.flatMap((group) => group.items).find((item) => {
+    const target = item.end ? D.root : `${D.root}/${item.to}`
+    return location.pathname === target || (!item.end && location.pathname.startsWith(`${target}/`))
+  })
+
+  useEffect(() => {
+    if (mobileMenuRef.current) mobileMenuRef.current.open = false
+  }, [location.pathname])
+
+  function closeMobileMenu() {
+    if (mobileMenuRef.current) mobileMenuRef.current.open = false
+  }
 
   function handleSignOut() {
     logout()
@@ -90,6 +106,48 @@ export default function DashboardLayout() {
             </div>
           ))}
         </nav>
+
+        <details className="dash__mobile-menu" ref={mobileMenuRef}>
+          <summary className="dash__mobile-menu-summary">
+            <span className="dash__mobile-menu-copy">
+              <span>Halaman aktif</span>
+              <strong>{currentMenuItem?.label ?? 'Menu dashboard'}</strong>
+            </span>
+            <Icon name="chevron-down" size={16} />
+          </summary>
+          <div className="dash__mobile-menu-panel">
+            <nav className="dash__mobile-nav" aria-label="Menu dashboard">
+              {NAV_GROUPS.map((group) => (
+                <section className="dash__mobile-nav-group" key={group.label}>
+                  <p className="dash__nav-label">{group.label}</p>
+                  <ul>
+                    {group.items.map((section) => (
+                      <li key={section.to}>
+                        <NavLink
+                          className="dash__link"
+                          to={section.to}
+                          end={section.end}
+                          onClick={closeMobileMenu}
+                        >
+                          {section.label}
+                          {section.pending && pending > 0 && (
+                            <span className="count-badge">{pending}</span>
+                          )}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </nav>
+            <div className="dash__mobile-menu-footer">
+              <span>Data tersimpan di Supabase.</span>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={handleSignOut}>
+                Keluar
+              </button>
+            </div>
+          </div>
+        </details>
 
         <p className="dash__side-note">Data tersimpan di Supabase.</p>
         <button type="button" className="btn btn--ghost btn--sm dash__signout" onClick={handleSignOut}>

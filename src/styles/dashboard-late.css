@@ -15,6 +15,10 @@
   gap: 12px;
 }
 
+.dash__mobile-menu {
+  display: none;
+}
+
 .dash__avatar {
   display: inline-flex;
   flex: none;
@@ -884,19 +888,28 @@
 
 @media (max-width: 560px) {
   .dash {
-    gap: 12px;
-    padding: 20px 10px 40px;
+    gap: 8px;
+    padding: 12px 10px 32px;
   }
 
   .dash__side {
-    padding: 10px;
-    border-radius: 12px;
+    position: sticky;
+    top: 52px;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
   }
 
   .dash__user {
     gap: 8px;
-    padding-block-end: 8px;
-    margin-block-end: 8px;
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
   }
 
   .dash__avatar {
@@ -910,29 +923,126 @@
   }
 
   .dash__user-email {
-    font-size: 11px;
+    display: none;
   }
 
   .dash__nav {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 6px;
+    display: none;
   }
 
-  .dash__nav ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
+  .dash__side-note,
+  .dash__signout {
+    display: none;
   }
 
-  .dash__link {
-    min-block-size: 44px;
-    padding: 6px 4px;
+  .dash__mobile-menu {
+    position: relative;
+    display: block;
+  }
+
+  .dash__mobile-menu-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 40px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    font-size: 12px;
-    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .dash__mobile-menu-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dash__mobile-menu-copy {
+    display: grid;
+    gap: 1px;
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  .dash__mobile-menu-copy > span {
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.1;
+  }
+
+  .dash__mobile-menu-copy strong {
+    max-inline-size: 140px;
+    overflow: hidden;
+    font-size: 11px;
     line-height: 1.2;
-    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dash__mobile-menu-panel {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: 90;
+    inline-size: min(340px, calc(100vw - 20px));
+    max-block-size: min(72svh, 520px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 16%);
+  }
+
+  .dash__mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .dash__mobile-nav-group .dash__nav-label {
+    display: block;
+    margin: 0 0 5px 8px;
+    font-size: 9px;
+  }
+
+  .dash__mobile-nav-group ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .dash__mobile-nav .dash__link {
+    min-block-size: 38px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: start;
+  }
+
+  .dash__mobile-menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-start: 12px;
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 10px;
+  }
+
+  .dash__mobile-menu-footer .dash__signout,
+  .dash__mobile-menu-footer .btn {
+    display: inline-flex;
+    flex: none;
+    width: auto;
+    min-block-size: 36px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 11px;
   }
 
   .dash .date-range {
@@ -1402,5 +1512,127 @@
   .wedding-event-admin__drive-photo-row {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .app--dashboard > .gnav,
+  .app--dashboard > .footer {
+    display: none !important;
+  }
+
+  .app--dashboard > .main {
+    padding-block-start: 0;
+  }
+
+  .dash {
+    gap: 6px;
+    padding: 8px 8px 24px;
+  }
+
+  .dash__side {
+    top: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .dash .page-head {
+    gap: 6px;
+    margin-block-end: 10px;
+  }
+
+  .dash .page-title {
+    font-size: 21px;
+    line-height: 1.1;
+  }
+
+  .dash .page-sub {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .dash .panel {
+    margin-block-end: 8px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .dash .panel__title {
+    margin-block-end: 6px;
+    font-size: 15px;
+  }
+
+  .dash .panel__note {
+    margin-block-end: 6px;
+    font-size: 11px;
+  }
+
+  .dash .panel__head {
+    gap: 6px;
+    margin-block-end: 8px;
+  }
+
+  .dash .mini-stats {
+    gap: 5px;
+    margin-block-end: 8px;
+  }
+
+  .dash .mini-stat {
+    gap: 3px;
+    min-block-size: 50px;
+    padding: 7px;
+    border-radius: 8px;
+  }
+
+  .dash .mini-stat span {
+    font-size: 10px;
+  }
+
+  .dash .mini-stat strong {
+    font-size: 13px;
+  }
+
+  .dash .filter-bar {
+    gap: 6px;
+    margin-block-end: 8px;
+  }
+
+  .dash .date-range {
+    gap: 6px;
+    margin-block-end: 8px;
+    padding: 8px;
+  }
+
+  .dash .table-meta {
+    margin-block-end: 7px;
+    font-size: 11px;
+  }
+
+  .dash .table-wrap {
+    border-radius: 10px;
+  }
+}
+
+@container table (width < 480px) {
+  .dash .table tbody th {
+    position: static;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .dash .table tbody tr {
+    margin-block-end: 6px;
+    padding-block: 2px;
+  }
+
+  .dash .table th,
+  .dash .table td {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .dash .table td::before,
+  .dash .table tbody th::before {
+    margin-block-end: 1px;
+    font-size: 10px;
   }
 }

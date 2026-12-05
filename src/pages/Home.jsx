@@ -27,20 +27,20 @@ const BOOTH_TONES = ['lime', 'bone', 'violet']
 
 const STEPS = [
   {
-    title: 'Pilih booth.',
-    text: 'Tentukan Photobooth, Hellobooth, Videobooth 360, atau Bundling sesuai kebutuhan acara.',
+    title: 'Pilih konsep booth.',
+    text: 'Pilih Photobooth, Hellobooth, Videobooth 360, atau bundling untuk resepsi Anda.',
   },
   {
-    title: 'Isi detail acara.',
-    text: 'Tanggal, lokasi, dan durasi diisi di halaman paket. Add Ons bisa ditambahkan di sana.',
+    title: 'Atur detail wedding.',
+    text: 'Isi tanggal, lokasi, dan durasi acara. Tambahkan layanan ekstra bila dibutuhkan.',
   },
   {
-    title: 'Bayar DP 30%.',
-    text: 'Pesanannya dikonfirmasi setelah tanda jadi dibayar. Pelunasan dilakukan H-3.',
+    title: 'Konfirmasi booking.',
+    text: 'Tanggal terkonfirmasi setelah DP 30% dibayar. Pelunasan dilakukan H-3.',
   },
   {
-    title: 'Acara dimulai.',
-    text: 'Tim datang sesuai jadwal, menyiapkan booth, dan menemani tamu sepanjang sesi.',
+    title: 'Nikmati hari wedding.',
+    text: 'Tim menyiapkan booth sesuai jadwal dan membantu tamu sepanjang sesi resepsi.',
   },
 ]
 
@@ -261,25 +261,25 @@ export default function Home() {
           <div className="wf-hero__head">
             <p className="wf-eyebrow">
               <span className="wf-dot" aria-hidden="true" />
-              Layanan photobooth · Waktu Foto
+              Wedding photobooth · Waktu Foto
             </p>
             <h1 className="wf-hero__title" id="wf-hero-title">
               <span className="wf-line-mask">
-                <span>Foto langsung.</span>
+                <span>Photobooth wedding.</span>
               </span>
               <span className="wf-line-mask">
-                <span>Acara terasa hidup.</span>
+                <span>Foto dicetak langsung.</span>
               </span>
               <span className="wf-line-mask">
-                <span>Hasilnya dibawa pulang.</span>
+                <span>Untuk setiap tamu.</span>
               </span>
             </h1>
             <div className="wf-hero__cta">
-              <Link className="wf-btn wf-btn--ink" to="/paket">
-                Lihat paket &amp; checkout <i aria-hidden="true">→</i>
+              <Link className="wf-btn wf-btn--ink" to="/paket#paket-photobooth">
+                Pilih paket Photobooth <i aria-hidden="true">→</i>
               </Link>
               <span className="wf-hero__note">
-                {booths.length} booth · {products.length} paket · siap untuk acara Anda
+                Operator &amp; asisten · Unlimited print · Frame foto wedding
               </span>
             </div>
           </div>
@@ -338,17 +338,17 @@ export default function Home() {
       </section>
 
       <section className="wf-about" aria-labelledby="wf-about-title">
-        <p className="wf-lbl wf-reveal">Tentang Waktu Foto</p>
+        <p className="wf-lbl wf-reveal">Wedding Photobooth</p>
         <h2 className="wf-about__text" id="wf-about-title">
           <span className="wf-line-mask wf-reveal">
-            <span>Booth yang enak dipakai tamu, alur yang rapi</span>
+            <span>Tamu berpose di resepsi.</span>
           </span>
           <span className="wf-line-mask wf-reveal">
-            <span>untuk panitia, dan hasil yang dibawa pulang.</span>
+            <span>Foto dicetak langsung untuk dibawa pulang.</span>
           </span>
         </h2>
         <p className="wf-about__note wf-reveal">
-          3 booth · {products.length} paket · Max 3 hours · {PAYMENT_TERMS.join(' · ')}
+          Operator &amp; asisten · Cetak tanpa batas · Template &amp; frame sesuai tema
         </p>
       </section>
 
@@ -375,9 +375,9 @@ export default function Home() {
 
       <section className="wf-services" aria-labelledby="wf-services-title">
         <h2 className="wf-services__title wf-reveal" id="wf-services-title">
-          Tiga booth,
+          Photobooth, Hellobooth,
           <br />
-          satu alur acara.
+          dan Videobooth 360.
         </h2>
         <div className="wf-stack">
           {booths.map((booth, index) => {
@@ -426,7 +426,7 @@ export default function Home() {
       <section className="wf-packages" aria-labelledby="wf-packages-title">
         <div className="wf-sech wf-reveal">
           <h2 className="wf-h2" id="wf-packages-title">
-            {products.length} paket, satu checkout.
+            {products.length} paket wedding, satu checkout.
           </h2>
           <Link className="wf-btn wf-btn--line" to="/paket">
             Buka halaman paket <i aria-hidden="true">→</i>
@@ -439,11 +439,11 @@ export default function Home() {
         </div>
         <div className="wf-terms wf-reveal">
           <div>
-            <p className="wf-lbl">Payment Terms</p>
+            <p className="wf-lbl">Ketentuan pembayaran</p>
             <p>{PAYMENT_TERMS.join(' · ')}</p>
           </div>
           <div>
-            <p className="wf-lbl">Add Ons</p>
+            <p className="wf-lbl">Layanan tambahan</p>
             <p>
               {ADD_ONS[0]?.label} — {ADD_ONS[0]?.detail}
             </p>
@@ -459,9 +459,9 @@ export default function Home() {
           <div className="wf-process__head wf-reveal">
             <p className="wf-lbl">Cara kami bekerja</p>
             <h2 className="wf-h2" id="wf-process-title">
-              Empat langkah.
+              Booking booth.
               <br />
-              <span>Tanpa kejutan.</span>
+              <span>Kami siapkan untuk wedding.</span>
             </h2>
           </div>
           <ol className="wf-steps">
@@ -481,16 +481,16 @@ export default function Home() {
       <section className="wf-words" aria-labelledby="wf-words-title">
         <div className="wf-words__head wf-reveal">
           <div>
-            <p className="wf-lbl">Untuk setiap acara</p>
+            <p className="wf-lbl">Wedding photobooth</p>
             <h2 className="wf-h2" id="wf-words-title">
-              Momen kecil.
+              Operator bantu tamu.
               <br />
-              <span>Kenangan besar.</span>
+              <span>Foto siap dibawa pulang.</span>
             </h2>
           </div>
           <div className="wf-score">
             <span className="wf-score__num">{booths.length}</span>
-            <span className="wf-score__label">booth untuk dipilih</span>
+            <span className="wf-score__label">pilihan suasana booth</span>
           </div>
         </div>
         <ul className="wf-jrows">
