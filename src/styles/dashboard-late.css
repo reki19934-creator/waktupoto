@@ -881,3 +881,239 @@
     font-size: 13px;
   }
 }
+
+@media (max-width: 560px) {
+  .dash {
+    gap: 12px;
+    padding: 20px 10px 40px;
+  }
+
+  .dash__side {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .dash__user {
+    gap: 8px;
+    padding-block-end: 8px;
+    margin-block-end: 8px;
+  }
+
+  .dash__avatar {
+    inline-size: 32px;
+    block-size: 32px;
+    font-size: 12px;
+  }
+
+  .dash__user-name {
+    font-size: 13px;
+  }
+
+  .dash__user-email {
+    font-size: 11px;
+  }
+
+  .dash__nav {
+    gap: 6px;
+  }
+
+  .dash__nav ul {
+    gap: 4px;
+  }
+
+  .dash__link {
+    min-block-size: 44px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .dash__signout {
+    margin-block-start: 6px;
+  }
+
+  .dash .page-head {
+    gap: 8px;
+    margin-block-end: 14px;
+  }
+
+  .dash .page-title {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .dash .page-sub {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .dash .row-actions {
+    gap: 6px;
+  }
+
+  .dash .row-actions .btn {
+    min-block-size: 44px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .dash .panel {
+    margin-block-end: 12px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .dash .panel__title {
+    margin-block-end: 8px;
+    font-size: 16px;
+  }
+
+  .dash .panel__note {
+    margin-block-end: 8px;
+    font-size: 12px;
+  }
+
+  .dash .panel__head {
+    gap: 8px;
+    margin-block-end: 12px;
+  }
+
+  .dash .subhead {
+    margin: 16px 0 8px;
+    font-size: 13px;
+  }
+
+  .dash .field-grid {
+    gap: 10px;
+  }
+
+  .dash .field label,
+  .dash .field__label {
+    font-size: 12px;
+  }
+
+  .dash input,
+  .dash textarea,
+  .dash select,
+  .dash .date-range .field input {
+    min-block-size: 44px;
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+
+  .dash .date-range {
+    gap: 8px;
+    margin-block-end: 12px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .dash .date-range__presets {
+    gap: 4px;
+  }
+
+  .dash .date-range__presets .chip {
+    min-block-size: 44px;
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  .overview__stats {
+    gap: 6px;
+    margin-block-end: 12px;
+  }
+
+  .overview__stats .stat {
+    gap: 2px;
+    padding: 8px;
+    border-radius: 10px;
+  }
+
+  .overview__stats .stat__value {
+    font-size: clamp(14px, 4vw, 16px);
+  }
+
+  .overview__stats .stat__label {
+    font-size: 11px;
+  }
+
+  .dash-grid {
+    gap: 10px;
+    margin-block-end: 12px;
+  }
+
+  .mini-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-block-end: 12px;
+  }
+
+  .mini-stat {
+    gap: 4px;
+    padding: 8px 9px;
+    border-radius: 10px;
+  }
+
+  .mini-stat span {
+    font-size: 11px;
+  }
+
+  .mini-stat strong {
+    font-size: 14px;
+  }
+
+  .bar-list {
+    gap: 8px;
+  }
+
+  .bar-row {
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .bar-row__value {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  .quick-card {
+    gap: 4px;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .quick-card strong {
+    font-size: 13px;
+  }
+
+  .quick-card span {
+    font-size: 12px;
+  }
+
+  .dash .empty-state {
+    padding: 16px;
+  }
+}
+
+@container table (width < 480px) {
+  .dash .table tbody tr {
+    margin-block-end: 8px;
+    border-radius: 10px;
+  }
+
+  .dash .table th,
+  .dash .table td {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .dash .table td::before,
+  .dash .table tbody th::before {
+    font-size: 11px;
+  }
+}
