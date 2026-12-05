@@ -25,6 +25,7 @@ const NAV_GROUPS = [
       { label: 'Layanan', to: D.services },
       { label: 'Kelola paket', to: D.packages },
       { label: 'Kelola Acara', to: D.projects },
+      { label: 'Link Acara Pengantin', to: D.eventLinks },
       { label: 'Linktree', to: D.linktree },
       { label: 'Template', to: D.templates },
     ],

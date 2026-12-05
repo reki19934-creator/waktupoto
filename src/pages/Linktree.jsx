@@ -2,16 +2,13 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
 import { useStore } from '../context/StoreContext.jsx'
 import { BRAND_TAGLINE } from '../data/brand.js'
-import { toProjectTile } from '../data/projects.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import { PUBLIC_PATHS } from '../routes/paths.js'
 
 export default function Linktree() {
-  const { linktreeLinks, projects } = useStore()
+  const { linktreeLinks } = useStore()
   const links = linktreeLinks
     .filter((link) => link.is_active)
     .sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))
-  const events = projects.slice(0, 4).map(toProjectTile)
 
   usePageTitle('Linktree')
 
@@ -49,30 +46,16 @@ export default function Linktree() {
             <p className="linktree-page__empty">Tautan sedang diperbarui.</p>
           )}
         </nav>
-        {events.length > 0 && (
-          <section className="linktree-events" aria-labelledby="linktree-events-title">
-            <header className="linktree-events__head">
-              <h2 id="linktree-events-title">Acara pilihan</h2>
-              <Link to={PUBLIC_PATHS.projects}>Semua acara</Link>
-            </header>
-            <ul className="linktree-events__grid">
-              {events.map((event) => (
-                <li key={event.id}>
-                  <Link className="linktree-event-card" to={`${PUBLIC_PATHS.projects}/${event.id}`}>
-                    <img src={event.image} alt={event.name} loading="lazy" />
-                    <span className="linktree-event-card__copy">
-                      <strong>{event.name}</strong>
-                      {[event.category, event.year].filter(Boolean).join(' · ') && (
-                        <small>{[event.category, event.year].filter(Boolean).join(' · ')}</small>
-                      )}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         <footer className="linktree-page__footer">
+          <a
+            className="linktree-page__instagram"
+            href="https://www.instagram.com/waktufoto/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span aria-hidden="true">IG</span>
+            @waktufoto
+          </a>
           <Link to="/">Kembali ke beranda</Link>
         </footer>
       </div>

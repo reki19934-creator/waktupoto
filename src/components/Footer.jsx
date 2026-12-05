@@ -31,7 +31,8 @@ const columnsFor = (categories) => [
   {
     title: 'Kontak',
     links: [
-      { label: `WhatsApp ${ADMIN_WA_DISPLAY}`, to: '/', external: waLink('Halo Waktu Foto, saya ingin bertanya soal Photobooth, Hellobooth, atau Videobooth 360.') },
+      { label: 'Instagram @waktufoto', to: '/', external: 'https://www.instagram.com/waktufoto/' },
+      { label: `Kontak Admin ${ADMIN_WA_DISPLAY}`, to: '/', external: waLink('Halo Waktu Foto, saya ingin bertanya soal Photobooth, Hellobooth, atau Videobooth 360.') },
       { label: 'Bantuan pemesanan', to: '/paket' },
       { label: 'Cek pesanan', to: '/dashboard/orders' },
     ],

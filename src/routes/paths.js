@@ -8,6 +8,8 @@ export const PUBLIC_PATHS = Object.freeze({
   categoryDetail: '/kategori/:slug',
   packages: '/paket',
   linktree: '/linktree',
+  eventPage: '/acara/:slug',
+  eventPrint: '/acara/:slug/cetak',
   login: '/login',
 })
 
@@ -22,6 +24,7 @@ export const DASHBOARD_PATHS = Object.freeze({
   packages: 'paket',
   projects: 'proyek',
   linktree: 'linktree',
+  eventLinks: 'link-acara',
   templates: 'templates',
   profile: 'profile',
   settings: 'settings',

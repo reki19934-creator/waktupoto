@@ -434,6 +434,172 @@
   }
 }
 
+.event-qr-print {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  min-block-size: 80vh;
+  padding: 24px 16px;
+  background: var(--wf-cream);
+}
+
+.event-qr-print__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  inline-size: min(100%, 4in);
+}
+
+.event-qr-print__error {
+  margin: 0;
+  color: #a61b1b;
+  font-size: 12px;
+}
+
+.event-qr-print__success {
+  margin: 0;
+  color: #176b3a;
+  font-size: 12px;
+}
+
+.event-qr-print__sheet {
+  page: event-qr-card;
+  display: flex;
+  inline-size: min(100%, 4in);
+  aspect-ratio: 2 / 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7%;
+  border: 1px solid var(--wf-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--wf-ink);
+  text-align: center;
+}
+
+.event-qr-print__head {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.event-qr-print__head p {
+  color: var(--wf-mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.event-qr-print__head h1 {
+  margin: 0;
+  font-family: var(--wf-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.event-qr-print__head h1 span {
+  color: #741c27;
+}
+
+.event-qr-print__head small,
+.event-qr-print__size {
+  color: var(--wf-mute);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.event-qr-print__qr-block {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  inline-size: 100%;
+}
+
+.event-qr-print__qr {
+  inline-size: 58%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.event-qr-print__qr-block strong {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.event-qr-print__qr-block > span {
+  max-inline-size: 100%;
+  color: var(--wf-mute);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.event-qr-print__contact {
+  display: grid;
+  gap: 5px;
+  color: var(--wf-ink);
+  font-size: 11px;
+}
+
+.event-qr-print__contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-qr-print__state {
+  display: grid;
+  min-block-size: 50vh;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+@page event-qr-card {
+  size: 4in 6in;
+  margin: 0;
+}
+
+@media print {
+  .gnav,
+  .footer,
+  .event-qr-print__toolbar {
+    display: none !important;
+  }
+
+  .main:has(.event-qr-print) {
+    display: block;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .event-qr-print {
+    display: block;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .event-qr-print__sheet {
+    inline-size: 4in;
+    block-size: 6in;
+    margin: 0;
+    padding: 0.28in;
+    border: 0;
+    border-radius: 0;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 /* ---------- gerakan publik: reveal ringan & hover sprite ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -622,102 +788,47 @@
   text-align: center;
 }
 
-.linktree-events {
-  display: grid;
-  gap: 8px;
-  margin-block-start: 32px;
-}
-
-.linktree-events__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.linktree-events__head h2 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.linktree-events__head > a {
-  color: var(--wf-mute);
-  font-size: 11px;
-  text-decoration: none;
-}
-
-.linktree-events__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.linktree-event-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  block-size: 100%;
-  overflow: hidden;
-  border: 1px solid var(--wf-line);
-  border-radius: 7px;
-  background: var(--wf-white);
-  color: var(--wf-ink);
-  text-decoration: none;
-}
-
-.linktree-event-card:hover {
-  border-color: var(--wf-ink);
-  color: var(--wf-ink);
-  text-decoration: none;
-}
-
-.linktree-event-card:focus-visible {
-  outline: 2px solid var(--wf-ink);
-  outline-offset: 2px;
-}
-
-.linktree-event-card img {
-  inline-size: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.linktree-event-card__copy {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  padding: 5px 6px;
-}
-
-.linktree-event-card__copy strong {
-  overflow: hidden;
-  font-size: 10px;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.linktree-event-card__copy small {
-  color: var(--wf-mute);
-  font-size: 9px;
-}
-
 .linktree-page__footer {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
   padding-block-start: 4px;
-  text-align: center;
-}
-
-.linktree-events + .linktree-page__footer {
-  margin-block-start: -6px;
 }
 
 .linktree-page__footer a {
   color: var(--wf-mute);
   font-size: 11px;
   text-decoration: none;
+}
+
+.linktree-page__footer .linktree-page__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgb(116 28 39 / 24%);
+  border-radius: 6px;
+  background: #fff8f5;
+  color: var(--wf-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.linktree-page__footer .linktree-page__instagram:hover {
+  border-color: #741c27;
+  background: #f8ece7;
+}
+
+.linktree-page__instagram span {
+  display: grid;
+  inline-size: 24px;
+  block-size: 24px;
+  place-items: center;
+  border-radius: 4px;
+  background: #741c27;
+  color: #fff;
+  font-size: 9px;
 }
 
 @media (max-width: 560px) {
@@ -744,12 +855,227 @@
     padding: 10px;
   }
 
-  .linktree-events__grid {
-    gap: 6px;
+}
+
+.wedding-event-page {
+  display: flex;
+  min-block-size: 100svh;
+  justify-content: center;
+  padding: 28px 20px;
+  color: var(--wf-ink);
+}
+
+.wedding-event-page__inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 20px;
+  inline-size: min(100%, 520px);
+  margin: auto;
+}
+
+.wedding-event-page__cover {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--wf-line);
+  border-radius: 8px;
+  background: var(--wf-white);
+  object-fit: cover;
+}
+
+.wedding-event-page__intro {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.wedding-event-page__intro p,
+.wedding-event-page__intro span {
+  margin: 0;
+  color: var(--wf-mute);
+}
+
+.wedding-event-page__intro p {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.wedding-event-page__intro h1 {
+  margin: 0;
+  font-family: var(--wf-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.wedding-event-page__intro h1 span {
+  color: #741c27;
+}
+
+.wedding-event-page__intro > span {
+  font-size: 13px;
+}
+
+.wedding-event-page__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wedding-event-page__link {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  aspect-ratio: 1;
+  min-block-size: 0;
+  padding: 14px;
+  border: 1px solid var(--wf-line);
+  border-radius: 6px;
+  background: var(--wf-white);
+  color: var(--wf-ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, translate 0.2s ease;
+}
+
+.wedding-event-page__link:hover {
+  border-color: var(--wf-ink);
+  color: var(--wf-ink);
+  text-decoration: none;
+  translate: 0 -2px;
+}
+
+.wedding-event-page__link-image {
+  inline-size: min(100%, 140px);
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #f3efeb;
+  object-fit: cover;
+}
+
+.wedding-event-page__link-copy {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: center;
+}
+
+.wedding-event-page__link-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wedding-event-page__link-copy small {
+  color: var(--wf-mute);
+  font-size: 11px;
+}
+
+.wedding-event-page__link:focus-visible {
+  outline: 2px solid var(--wf-ink);
+  outline-offset: 3px;
+}
+
+.wedding-event-page__index {
+  display: grid;
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  inline-size: 28px;
+  block-size: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #741c27;
+  color: #fff;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wedding-event-page__footer {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-block-start: 4px;
+  text-align: center;
+}
+
+.wedding-event-page__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.wedding-event-page__contacts a {
+  color: var(--wf-ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.wedding-event-page__contacts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wedding-event-page__footer a,
+.wedding-event-page--empty a {
+  color: var(--wf-mute);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.wedding-event-page--empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.wedding-event-page--empty h1,
+.wedding-event-page--empty p {
+  margin: 0;
+}
+
+.wedding-event-page--empty p {
+  color: var(--wf-mute);
+}
+
+@media (max-width: 560px) {
+  .wedding-event-page {
+    padding: 18px 14px;
   }
 
-  .linktree-event-card__copy {
-    padding: 5px;
+  .wedding-event-page__inner {
+    gap: 16px;
+  }
+
+  .wedding-event-page__links {
+    gap: 8px;
+  }
+
+  .wedding-event-page__link {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .wedding-event-page__link-image {
+    inline-size: min(100%, 104px);
+  }
+
+  .wedding-event-page__link-copy small {
+    font-size: 10px;
+  }
+
+  .wedding-event-page__intro h1 {
+    font-size: 26px;
   }
 }
 

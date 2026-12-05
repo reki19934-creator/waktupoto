@@ -6,6 +6,8 @@ import Categories from '../pages/Categories.jsx'
 import CategoryInfo from '../pages/CategoryInfo.jsx'
 import Paket from '../pages/Paket.jsx'
 import Linktree from '../pages/Linktree.jsx'
+import WeddingEventPage from '../pages/WeddingEventPage.jsx'
+import WeddingEventPrint from '../pages/WeddingEventPrint.jsx'
 import Login from '../pages/Login.jsx'
 import { PUBLIC_PATHS as P } from './paths.js'
 
@@ -19,6 +21,8 @@ export const publicRoutes = [
   { path: P.categoryDetail, element: <CategoryInfo /> },
   { path: P.packages, element: <Paket /> },
   { path: P.linktree, element: <Linktree /> },
+  { path: P.eventPrint, element: <WeddingEventPrint /> },
+  { path: P.eventPage, element: <WeddingEventPage /> },
   { path: P.login, element: <Login /> },
   { path: '/product/:id', element: <Navigate to={P.projects} replace /> },
   { path: '/checkout', element: <Navigate to={P.packages} replace /> },
