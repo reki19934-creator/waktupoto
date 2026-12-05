@@ -1598,6 +1598,10 @@ body {
     display: none;
   }
 
+  .wf-package__body {
+    min-height: 20rem;
+  }
+
   .wf-package__foot {
     align-items: flex-start;
     flex-direction: column;
