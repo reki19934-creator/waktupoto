@@ -914,18 +914,50 @@
   }
 
   .dash__nav {
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 6px;
   }
 
   .dash__nav ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
   }
 
   .dash__link {
     min-block-size: 44px;
-    padding: 6px 8px;
+    padding: 6px 4px;
     border-radius: 8px;
     font-size: 12px;
+    justify-content: center;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .dash .date-range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .dash .date-range legend,
+  .dash .date-range__presets {
+    grid-column: 1 / -1;
+  }
+
+  .dash .date-range .field {
+    min-inline-size: 0;
+  }
+
+  .dash .date-range__presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dash .date-range__presets .chip {
+    padding-inline: 4px;
+    line-height: 1.2;
   }
 
   .dash__signout {
@@ -948,6 +980,7 @@
   }
 
   .dash .row-actions {
+    flex-wrap: wrap;
     gap: 6px;
   }
 
@@ -976,6 +1009,17 @@
   .dash .panel__head {
     gap: 8px;
     margin-block-end: 12px;
+  }
+
+  .dash .panel__actions,
+  .dash .modal__actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dash .panel__actions .btn,
+  .dash .modal__actions .btn {
+    flex: 1 1 120px;
   }
 
   .dash .subhead {
@@ -1025,6 +1069,7 @@
 
   .overview__stats .stat {
     gap: 2px;
+    min-block-size: 64px;
     padding: 8px;
     border-radius: 10px;
   }
@@ -1050,6 +1095,7 @@
 
   .mini-stat {
     gap: 4px;
+    min-block-size: 58px;
     padding: 8px 9px;
     border-radius: 10px;
   }
@@ -1083,6 +1129,7 @@
 
   .quick-card {
     gap: 4px;
+    min-block-size: 76px;
     padding: 12px;
     border-radius: 10px;
   }
