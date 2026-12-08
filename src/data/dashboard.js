@@ -14,8 +14,12 @@ function amount(value) {
 export function orderFinance(order) {
   const total = amount(order?.total)
   const dp = amount(order?.totals?.dp ?? total * DP_RATE)
-  const remaining = amount(order?.totals?.remaining ?? total - dp)
-  return { total, dp, remaining }
+  const settlementAmount = amount(order?.settlement?.amount)
+  const calculatedRemaining = amount(order?.totals?.remaining ?? total - dp)
+  const remaining = order?.settlement?.proof
+    ? amount(order?.totals?.remaining)
+    : calculatedRemaining
+  return { total, dp, remaining, settlementAmount }
 }
 
 export function financeSummary(orders = []) {

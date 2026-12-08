@@ -249,6 +249,17 @@
   border-color: var(--wf-line);
   border-radius: 22px;
   background: var(--wf-white);
+  isolation: isolate;
+}
+
+.pf-page--proyek .section--hero .tile__copy {
+  width: min(88%, 760px);
+  align-self: center;
+  margin-inline: auto;
+}
+
+.pf-page--proyek .section--hero .tile__media {
+  object-position: center;
 }
 
 .pf-page--proyek .tile__eyebrow {
@@ -264,7 +275,148 @@
 }
 
 .pf-page--proyek .project-grid .cat-card img {
+  width: 100%;
+  height: 100%;
   aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pf-page--paket .repeat {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.pf-page--paket .repeat__legend,
+.pf-page--paket .repeat__note {
+  width: 100%;
+}
+
+.pf-page--paket .pick-item {
+  min-height: 54px;
+  border: 1px solid var(--wf-line);
+  border-radius: 12px;
+  padding: 6px 10px;
+  background: var(--wf-white);
+}
+
+.pf-page--paket .pick-item__selected {
+  color: var(--wf-mute);
+  font-size: 12px;
+  text-align: right;
+}
+
+.pkg-invoice {
+  border: 1px solid var(--wf-line);
+  background: var(--wf-white);
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.pkg-invoice__head,
+.pkg-invoice__summary,
+.pkg-invoice__totals > div {
+  display: grid;
+  align-items: center;
+}
+
+.pkg-invoice__head {
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.pkg-invoice__head h2 {
+  margin: 4px 0 0;
+}
+
+.pkg-invoice__summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.pkg-invoice__summary dt,
+.pkg-invoice__totals dt {
+  color: var(--wf-mute);
+}
+
+.pkg-invoice__summary dd,
+.pkg-invoice__totals dd {
+  margin: 2px 0 0;
+}
+
+.pkg-invoice__items {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-block: 1px solid var(--wf-line);
+}
+
+.pkg-invoice__totals {
+  margin: 18px 0 0;
+}
+
+.pkg-invoice__totals > div {
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.pkg-invoice__total {
+  margin-top: 8px;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--wf-line);
+  font-size: 18px;
+}
+
+.pkg-invoice__actions {
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+@media (max-width: 560px) {
+  .pf-page--paket .pick-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .pf-page--paket .pick-item__selected {
+    grid-column: 2;
+  }
+
+  .pkg-invoice__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .pkg-invoice__actions {
+    display: grid;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .pkg-invoice,
+  .pkg-invoice * {
+    visibility: visible;
+  }
+
+  .pkg-invoice {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .pkg-invoice__actions {
+    display: none;
+  }
 }
 
 /* ---------- paket ---------- */
@@ -431,6 +583,14 @@
 
   .pf-page--proyek .section--hero .tile {
     min-height: 420px;
+  }
+
+  .pf-page--proyek .section--hero .tile__copy {
+    width: calc(100% - 28px);
+  }
+
+  .pf-page--proyek .section--hero .tile__media {
+    height: 64%;
   }
 }
 

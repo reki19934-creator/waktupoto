@@ -428,6 +428,12 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  text-decoration: none;
+}
+
+.tile__link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
 }
 
 /* Gambar memenuhi hampir seluruh kartu, mengikuti tile-image-wrapper apple.com
@@ -1034,6 +1040,17 @@ select:user-invalid {
   width: 72px;
   min-height: 38px;
   padding: 6px 10px;
+  appearance: textfield;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bag-item__qty input::-webkit-inner-spin-button,
+.bag-item__qty input::-webkit-outer-spin-button,
+.addon-item__qty input::-webkit-inner-spin-button,
+.addon-item__qty input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
 }
 
 .bag-item__price {
@@ -1097,6 +1114,8 @@ select:user-invalid {
   width: 80px;
   min-height: 44px;
   padding: 8px 10px;
+  appearance: textfield;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1176,12 +1195,24 @@ select:user-invalid {
   color: var(--text-secondary);
 }
 
+.bank__number-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
 .bank__number {
+  margin: 0;
   font-size: 26px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   overflow-wrap: anywhere;
+}
+
+.bank__copy {
+  white-space: nowrap;
 }
 
 .bank__holder {
@@ -1666,6 +1697,15 @@ dialog::backdrop {
   color: #fff;
   font-size: 26px;
   font-weight: 600;
+}
+
+.avatar--logo {
+  display: block;
+  border-radius: 12px;
+  object-fit: contain;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
 }
 
 .profile__name {

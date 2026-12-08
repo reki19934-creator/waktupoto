@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
+import { DASHBOARD_PATHS } from '../routes/paths.js'
 
 export default function Login() {
   const { auth, loading, login, signUp, logout } = useStore()
   const navigate = useNavigate()
   const location = useLocation()
-  const from = location.state?.from ?? '/dashboard'
+  const from = location.state?.from ?? DASHBOARD_PATHS.root
   const [mode, setMode] = useState('login')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

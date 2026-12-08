@@ -494,13 +494,47 @@
 }
 
 .invoice-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
   max-inline-size: 210mm;
   margin-inline: auto;
-  padding: 32px;
+  padding: 12mm 12mm 10mm;
   background: #fff;
   color: #16161a;
-  border-radius: 14px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e7e7ea;
+  border-radius: 8px;
+  box-shadow: 0 16px 44px rgba(17, 18, 19, 0.08);
+}
+
+.invoice-sheet__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.invoice-sheet__logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.invoice-sheet__signature {
+  display: block;
+  width: 120px;
+  height: 48px;
+  object-fit: contain;
+  margin: 4px 0;
+}
+
+.invoice-sheet__settlement-proof {
+  display: block;
+  max-width: 220px;
+  max-height: 160px;
+  object-fit: contain;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .invoice-sheet__head {
@@ -509,12 +543,12 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding-block-end: 18px;
-  border-block-end: 2px solid #16161a;
+  padding-block-end: 20px;
+  border-block-end: 1.5px solid #16161a;
 }
 
 .invoice-sheet__brand {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -529,8 +563,9 @@
 }
 
 .invoice-sheet__title h1 {
-  font-size: 30px;
-  letter-spacing: 0.08em;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.12em;
 }
 
 .invoice-sheet__title p {
@@ -538,43 +573,75 @@
   font-size: 13px;
 }
 
+/* Baris info: pelanggan (kiri) sejajar dengan meta pesanan (kanan). */
+.invoice-sheet__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+  margin-block-start: 18px;
+  padding-block-end: 18px;
+  border-block-end: 1px solid #dfe0e4;
+}
+
+.invoice-sheet__intro .invoice-sheet__block {
+  margin-block-start: 0;
+}
+
+.invoice-sheet__intro .invoice-sheet__customer address {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 6px;
+}
+
 .invoice-sheet__meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px 24px;
-  margin: 20px 0 0;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 6px;
+}
+
+.invoice-sheet__meta > div {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  min-height: 26px;
+  column-gap: 12px;
 }
 
 .invoice-sheet__meta dt {
-  color: #6b6b76;
-  font-size: 11px;
+  color: #74747e;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .invoice-sheet__meta dd {
-  margin: 4px 0 0;
-  font-size: 14px;
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .invoice-sheet__block {
-  margin-block-start: 26px;
+  margin-block-start: 22px;
 }
 
 .invoice-sheet__block h2 {
-  font-size: 14px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-block-end: 10px;
 }
 
 .invoice-sheet__block address {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
+  column-gap: 36px;
+  row-gap: 5px;
   font-style: normal;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .invoice-sheet__table {
@@ -585,7 +652,7 @@
 
 .invoice-sheet__table th,
 .invoice-sheet__table td {
-  padding: 10px 8px;
+  padding: 9px 10px;
   border-block-end: 1px solid #d8d8de;
   text-align: left;
   vertical-align: top;
@@ -646,9 +713,12 @@
 }
 
 .invoice-sheet__totals {
-  inline-size: min(100%, 340px);
-  margin: 20px 0 0 auto;
-  font-size: 14px;
+  inline-size: min(100%, 330px);
+  margin: 16px 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #e1e1e5;
+  border-radius: 6px;
+  font-size: 13px;
 }
 
 .invoice-sheet__totals > div {
@@ -659,8 +729,9 @@
 }
 
 .invoice-sheet__totals .invoice-sheet__grand {
-  border-block-start: 2px solid #16161a;
-  font-size: 17px;
+  border-block-start: 1.5px solid #16161a;
+  margin-block-start: 3px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -683,15 +754,15 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 18px;
-  margin-block-start: 42px;
-  padding-block-start: 18px;
+  margin-block-start: 32px;
+  padding-block-start: 14px;
   border-block-start: 1px solid #d8d8de;
   font-size: 13px;
 }
 
 .invoice-sheet__foot strong {
   display: block;
-  margin-block-start: 32px;
+  margin-block-start: 16px;
 }
 
 /* Rapian mobile: kontrol berbentuk tombol cukup besar untuk disentuh,
@@ -720,11 +791,19 @@
   }
 
   .invoice-sheet {
+    width: 100%;
+    min-height: 0;
+    max-inline-size: 100%;
     padding: 20px;
   }
 
   .invoice-sheet__title {
     text-align: left;
+  }
+
+  .invoice-sheet__intro {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
   }
 
   .wf-btn,
@@ -860,8 +939,84 @@
 
 /* Cetak/simpan PDF: hanya kertas invoice yang tersisa, ukuran A4. */
 @page {
-  size: A4;
-  margin: 14mm;
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+.invoice-sheet__customer address {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  column-gap: 36px;
+}
+
+.invoice-sheet__customer-name,
+.invoice-sheet__customer address dl,
+.invoice-sheet__customer address dl > div {
+  min-width: 0;
+}
+
+.invoice-sheet__customer-name {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.invoice-sheet__customer-name > span {
+  color: #74747e;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invoice-sheet__customer-name strong {
+  font-size: 14px;
+}
+
+.invoice-sheet__customer address dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 4px;
+  margin: 0;
+}
+
+.invoice-sheet__customer address dl > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.invoice-sheet__customer address dt {
+  color: #74747e;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invoice-sheet__customer address dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 735px) {
+  .invoice-sheet__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-sheet__meta > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .invoice-sheet__block address {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-sheet__block address strong,
+  .invoice-sheet__block address span {
+    grid-column: 1;
+  }
 }
 
 @media print {
@@ -897,9 +1052,12 @@
   }
 
   .invoice-sheet {
+    width: 190mm;
+    min-height: 277mm;
     max-width: none;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
+    border: 0;
     border-radius: 0;
     box-shadow: none;
     color: #000;
@@ -919,5 +1077,1039 @@
   a[href]::after {
     content: "";
   }
+}
+
+/* ==========================================================================
+   Invoice — dokumen (InvoiceDocument), editor item, form, dan pratinjau.
+   Kelas-kelas ini dipakai komponen invoice baru hasil port dari proyek lain,
+   diselaraskan dengan token warna proyek ini.
+   ========================================================================== */
+
+/* ---------- dokumen invoice: bagian header & identitas ---------- */
+
+.invoice-sheet__logo-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 58px;
+  block-size: 58px;
+  border-radius: 14px;
+  background: #16161a;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.invoice-sheet__badge {
+  display: inline-block;
+  margin-block-start: 6px;
+  padding: 3px 10px;
+  border-radius: var(--pill);
+  background: #f2f2f5;
+  color: #3a3a42;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.invoice-sheet__meta-lines {
+  display: grid;
+  gap: 5px;
+  margin-block-start: 12px;
+  text-align: right;
+}
+
+.invoice-sheet__meta-lines > div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.invoice-sheet__meta-lines dt {
+  color: #74747e;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invoice-sheet__meta-lines dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.invoice-sheet__meta-lines dd.is-paid {
+  color: #1d7a35;
+}
+
+.invoice-sheet__meta-lines dd.is-due {
+  color: #b25000;
+}
+
+/* ---------- dokumen invoice: tabel item ---------- */
+
+.invoice-sheet__item-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.invoice-sheet__item-details {
+  margin: 6px 0 0;
+  padding-inline-start: 16px;
+  color: #5c5c66;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ---------- dokumen invoice: ringkasan pembayaran ---------- */
+
+.invoice-sheet__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+  margin-block-start: 22px;
+}
+
+.invoice-sheet__summary .invoice-sheet__totals {
+  margin: 0;
+  inline-size: 100%;
+}
+
+.invoice-sheet__paybox {
+  padding: 16px 18px;
+  border: 1px solid #e1e1e5;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.invoice-sheet__paybox h2 {
+  margin-block-end: 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invoice-sheet__bank {
+  margin-block-end: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.invoice-sheet__paynote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5c5c66;
+}
+
+.invoice-sheet__terms {
+  margin-block-start: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3a3a42;
+  white-space: pre-wrap;
+}
+
+.invoice-sheet__discount dd {
+  color: #1d7a35;
+}
+
+.invoice-sheet__paid {
+  color: #5c5c66;
+}
+
+.invoice-sheet__balance {
+  font-weight: 700;
+}
+
+.invoice-sheet__balance.is-paid dd {
+  color: #1d7a35;
+}
+
+/* ---------- dokumen invoice: bukti, kaki, tanda tangan ---------- */
+
+.invoice-sheet__proof {
+  margin-block-start: 22px;
+  padding-block-start: 4px;
+}
+
+.invoice-sheet__proof h2 {
+  margin-block-end: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invoice-sheet__foot-note {
+  font-size: 12px;
+  color: #74747e;
+}
+
+.invoice-sheet__signature-img {
+  display: block;
+  inline-size: 120px;
+  block-size: 48px;
+  object-fit: contain;
+  margin: 4px 0;
+}
+
+/* ---------- editor item invoice ---------- */
+
+.li-editor {
+  display: grid;
+  gap: 14px;
+}
+
+.li-editor__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.li-editor__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.li-editor__hint {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.li-editor__add-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: var(--control-h);
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.li-editor__add-select .icon {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.li-editor__add-select select {
+  min-block-size: 40px;
+  min-inline-size: 180px;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+
+.li-table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.li-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.li-table th,
+.li-table td {
+  padding: 8px;
+  border-block-end: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.li-table th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.li-col-no {
+  inline-size: 44px;
+}
+
+.li-col-qty {
+  inline-size: 78px;
+}
+
+.li-col-price {
+  inline-size: 132px;
+}
+
+.li-col-act {
+  inline-size: 56px;
+  text-align: right;
+}
+
+.li-input {
+  inline-size: 100%;
+  min-block-size: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.li-input--qty {
+  text-align: center;
+}
+
+.li-input--price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.li-total {
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.li-details {
+  margin: 6px 0 0;
+  padding-inline-start: 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.li-remove {
+  color: var(--danger);
+}
+
+.li-cards {
+  display: none;
+}
+
+.li-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.li-card + .li-card {
+  margin-block-start: 12px;
+}
+
+.li-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.li-card__badge {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.li-card__label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.li-card__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.li-card__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.li-editor__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.li-editor__subtotal {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.li-editor__subtotal strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .li-table {
+    display: none;
+  }
+
+  .li-cards {
+    display: grid;
+  }
+
+  .li-card__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- form invoice ---------- */
+
+.inv-form__error {
+  margin-block-end: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+[data-theme="dark"] .inv-form__error {
+  color: #ff8080;
+}
+
+.inv-form__static {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--control-h);
+  padding-inline: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.inv-form__hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.inv-summary {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.inv-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-block-end: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.inv-summary dt {
+  color: var(--text-secondary);
+}
+
+.inv-summary dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-summary > div.is-discount dd {
+  color: #1d7a35;
+}
+
+.inv-summary__grand,
+.inv-summary__grand dt,
+.inv-summary__grand dd {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.inv-summary__balance.is-paid dd {
+  color: #1d7a35;
+}
+
+/* ---------- segmented control (pelanggan terdaftar / baru) ---------- */
+
+.seg {
+  display: inline-flex;
+  gap: 4px;
+  margin-block-end: 16px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  background: var(--bg-secondary);
+}
+
+.seg__item {
+  min-block-size: 36px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg__item.is-active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- modal pratinjau invoice ---------- */
+
+.invoice-preview {
+  display: grid;
+  gap: 16px;
+}
+
+.invoice-preview__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.invoice-preview__head .modal__title {
+  margin: 0;
+}
+
+.invoice-preview__notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.invoice-preview__stage {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.invoice-preview__stage .invoice-sheet {
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Invoice — penyelarasan tampilan dengan desain invoice sumber:
+   bagian form berbentuk kartu berjudul, tabel tegas, header beraksen.
+   ========================================================================== */
+
+/* ---------- bar panduan + kartu bagian form ---------- */
+
+.inv-form__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 0 16px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inv-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+}
+
+.inv-guide__text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.inv-guide__text strong {
+  color: var(--text);
+}
+
+.inv-guide__btn {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  flex: 0 0 auto;
+}
+
+.inv-card {
+  margin-block-start: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.inv-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 16px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--border);
+}
+
+.inv-card__head .icon {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.inv-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.inv-card__body {
+  min-inline-size: 0;
+}
+
+.inv-form__actions {
+  justify-content: space-between;
+}
+
+/* ---------- segmented control ala invoice: aktif beraksen ---------- */
+
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 0 0 auto;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.seg__item {
+  min-block-size: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seg__item.is-active {
+  background: var(--bg);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- editor item: kontainer bergaris + tabel rapi ---------- */
+
+.li-editor {
+  display: grid;
+  gap: 14px;
+}
+
+.li-editor__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--border);
+}
+
+.li-editor__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.li-editor__hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.li-editor__add-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.li-editor__add-select .icon {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.li-editor__add-select select {
+  min-block-size: 32px;
+  min-inline-size: 180px;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+.li-table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.li-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.li-table thead tr {
+  background: color-mix(in srgb, var(--bg-secondary) 60%, transparent);
+}
+
+.li-table th,
+.li-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.li-table th {
+  border-block-end: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.li-table td {
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.li-table tbody tr:hover {
+  background: color-mix(in srgb, var(--bg-secondary) 40%, transparent);
+}
+
+.li-col-no {
+  inline-size: 44px;
+  text-align: center;
+}
+
+.li-col-qty {
+  inline-size: 82px;
+}
+
+.li-col-price {
+  inline-size: 132px;
+}
+
+.li-col-act {
+  inline-size: 56px;
+  text-align: center;
+}
+
+.li-input {
+  inline-size: 100%;
+  min-block-size: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.li-input--qty {
+  text-align: center;
+  font-weight: 600;
+}
+
+.li-input--price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.li-total {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.li-details {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.li-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.li-details li::before {
+  content: "•";
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.li-editor__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.li-editor__subtotal {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-secondary) 60%, transparent);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.li-editor__subtotal strong {
+  color: var(--text);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.li-card__badge {
+  padding: 2px 10px;
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- ringkasan pembayaran pada form ---------- */
+
+.inv-summary {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-secondary) 60%, transparent);
+}
+
+.inv-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 13px;
+  border-block-end: 0;
+}
+
+.inv-summary dt {
+  color: var(--text-secondary);
+}
+
+.inv-summary dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-summary > div.is-discount dd {
+  color: #1d7a35;
+}
+
+.inv-summary > div.inv-summary__grand {
+  margin-block-start: 6px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+  align-items: center;
+}
+
+.inv-summary__grand dt,
+.inv-summary__grand dd {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.inv-summary > div.inv-summary__balance {
+  margin-block-start: 4px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+}
+
+.inv-summary__balance dd {
+  font-size: 15px;
+  font-weight: 800;
+  color: #d0021b;
+}
+
+.inv-summary__balance.is-paid dd {
+  color: #1d7a35;
+}
+
+/* ---------- modal pratinjau ---------- */
+
+.invoice-preview__notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.invoice-preview__stage {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- dokumen invoice ala invoice sumber ---------- */
+
+.invoice-sheet__head {
+  padding-block-end: 18px;
+  border-block-end: 3px solid var(--accent);
+}
+
+.invoice-sheet__title h1 {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.invoice-sheet__badge {
+  border-radius: 4px;
+  background: #e7e9ee;
+  font-weight: 700;
+}
+
+.invoice-sheet__block h2,
+.invoice-sheet__paybox h2,
+.invoice-sheet__proof h2 {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+}
+
+@container invoice-table (width >= 480px) {
+  .invoice-sheet__table {
+    border: 1.5px solid #16161a;
+  }
+
+  .invoice-sheet__table th,
+  .invoice-sheet__table td {
+    border: 1px solid #16161a;
+    padding-block: 8px;
+  }
+
+  .invoice-sheet__table th {
+    background: #f2f3f6;
+    font-weight: 800;
+    color: #16161a;
+  }
+
+  .invoice-sheet__table tbody tr:nth-child(even) {
+    background: #fbfbfc;
+  }
+}
+
+.invoice-sheet__totals .invoice-sheet__grand {
+  margin-block-start: 6px;
+  padding: 8px 10px;
+  border-block-start: 0;
+  border-radius: 6px;
+  background: #f1f3f7;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.invoice-sheet__totals .invoice-sheet__discount {
+  color: #d0021b;
+}
+
+.invoice-sheet__paybox {
+  background: #f7f8fa;
+  border-color: #e6e7ea;
+}
+
+.invoice-sheet__balance {
+  margin-block-start: 8px;
+  padding: 8px 10px;
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, #fff);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 6%, #fff);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.invoice-sheet__balance dd {
+  color: inherit;
+  font-weight: 800;
+}
+
+.invoice-sheet__balance.is-paid {
+  border-color: #bfe6cc;
+  background: #f1fbf4;
+  color: #1d7a35;
 }
 

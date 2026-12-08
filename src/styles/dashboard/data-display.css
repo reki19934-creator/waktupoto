@@ -1,0 +1,215 @@
+/* ---------- 7. Tabel (garis tipis 1px, tanpa garis ganda) ---------- */
+
+.dash .table-wrap {
+  overflow: auto;
+  max-block-size: min(600px, 72vh);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  scrollbar-gutter: stable;
+}
+
+.dash .table {
+  inline-size: 100%;
+  min-inline-size: 640px;
+  border: 0;
+  border-collapse: collapse;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* Hanya garis dalam: bingkai luar berasal dari .table-wrap supaya tidak dobel. */
+.dash .table th,
+.dash .table td {
+  padding: 7px 10px;
+  border: 0;
+  border-block-end: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dash .table th:last-child,
+.dash .table td:last-child {
+  border-inline-end: 0;
+}
+
+.dash .table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding-block: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dash .table tbody th {
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dash .table tbody tr:hover > * {
+  background: var(--bg-secondary);
+}
+
+.dash .table tbody tr:last-child > th,
+.dash .table tbody tr:last-child > td {
+  border-block-end: 0;
+}
+
+/* Kolom nomor urut: sempit dan redup agar tidak mencuri perhatian. */
+.dash .table .col-no {
+  inline-size: 46px;
+  min-inline-size: 46px;
+  padding-inline: 8px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Angka & nominal rata kanan dan memakai lebar digit seragam. */
+.dash .table th.is-numeric,
+.dash .table td.is-numeric,
+.dash .table td[data-label='Total'],
+.dash .table td[data-label^='Total '],
+.dash .table td[data-label^='Nilai'],
+.dash .table td[data-label^='DP'],
+.dash .table td[data-label^='Pelunasan'],
+.dash .table td[data-label='Jumlah'],
+.dash .table td[data-label='Harga'],
+.dash .table td[data-label='Stok'],
+.dash .table td[data-label^='Sisa'] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash .table-meta {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.dash .table-actions,
+.dash .table .row-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.dash .table th:last-child {
+  text-align: right;
+}
+
+.dash .table td:last-child {
+  text-align: right;
+}
+
+.dash .cell-order {
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dash .cell-order > span,
+.dash .table td[data-label='Tanggal'],
+.dash .table td[data-label='Status'] {
+  white-space: nowrap;
+}
+
+.dash .cell-items {
+  display: block;
+  max-inline-size: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash .cell-sub {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.dash .cell-product {
+  gap: 8px;
+  font-weight: 600;
+}
+
+.dash .cell-product img,
+.dash .table .proof-thumb,
+.dash .proof-thumb {
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.dash .proof-btn {
+  padding: 0;
+}
+
+/* ---------- 8. Badge status ---------- */
+
+.dash .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.dash .badge--menunggu,
+.dash .badge--pending,
+.dash .badge--processing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.dash .badge--disetujui,
+.dash .badge--selesai,
+.dash .badge--paid,
+.dash .badge--delivered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.dash .badge--dikirim,
+.dash .badge--shipped {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.dash .badge--dibatalkan,
+.dash .badge--cancelled,
+.dash .badge--ditolak {
+  background: #fee2e2;
+  color: #991b1b;
+}
+

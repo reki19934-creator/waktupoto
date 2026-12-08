@@ -515,7 +515,7 @@ body {
 .wf-work {
   position: relative;
   z-index: 2;
-  padding: 14vh var(--wf-pad);
+  padding: 10vh var(--wf-pad);
   background: var(--wf-white);
 }
 
@@ -538,7 +538,7 @@ body {
 
 .wf-cards {
   display: grid;
-  gap: 10vh;
+  gap: clamp(48px, 7vh, 96px);
 }
 
 .wf-pair {
@@ -568,6 +568,7 @@ body {
   overflow: hidden;
   border-radius: 18px;
   background: var(--wf-bone);
+  isolation: isolate;
 }
 
 .wf-card--l .wf-card__img {

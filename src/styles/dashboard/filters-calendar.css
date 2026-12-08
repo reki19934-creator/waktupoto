@@ -1,0 +1,349 @@
+/* ---------- 9. Filter, chip, kalender ---------- */
+
+.dash .filter-bar {
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 200px);
+  gap: 8px 12px;
+  margin-block-end: 12px;
+}
+
+.dash .filter-bar--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 360px;
+}
+
+/* Tab berbentuk chip: selebar labelnya, bukan memenuhi kolom grid. */
+.dash .filter-bar--tabs {
+  display: flex;
+  flex-wrap: wrap;
+  grid-template-columns: none;
+  gap: 6px;
+}
+
+.dash .filter-bar--tabs .chip {
+  flex: 0 0 auto;
+}
+
+.dash .quick-filters {
+  gap: 6px;
+  margin-block-end: 12px;
+}
+
+/* Tabel ringkasan di panel setengah lebar: rapatkan agar tidak perlu digeser. */
+.dash .finance-panel .table {
+  min-inline-size: 0;
+  font-size: 12px;
+}
+
+.dash .finance-panel .table th,
+.dash .finance-panel .table td {
+  padding: 6px;
+  font-size: 12px;
+}
+
+.dash .finance-panel .table .col-no {
+  inline-size: 30px;
+  min-inline-size: 30px;
+  padding-inline: 2px;
+}
+
+/* ---------- toolbar filter gabungan ---------- */
+/* Pencarian, rentang tanggal, dan filter halaman berbagi satu kartu ringkas
+   dengan tinggi kontrol seragam (34px) dan label kompak di atas input. */
+.dash .filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-block-end: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.dash .filter-toolbar > .filter-bar,
+.dash .filter-toolbar > .quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dash .filter-toolbar > .filter-bar--tabs {
+  align-items: center;
+  align-self: flex-end;
+}
+
+.dash .filter-toolbar > .quick-filters {
+  flex-wrap: nowrap;
+  align-items: center;
+  align-self: center;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dash .filter-toolbar > .quick-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.dash .filter-toolbar > .filter-bar--single {
+  flex: 1 1 210px;
+  max-inline-size: 280px;
+}
+
+.dash .filter-toolbar > .filter-bar--single .field,
+.dash .filter-toolbar > .filter-bar--single .search-field {
+  inline-size: 100%;
+  margin: 0;
+}
+
+.dash .filter-toolbar > .filter-bar > .field {
+  min-inline-size: 160px;
+  margin: 0;
+}
+
+.dash .filter-toolbar .field {
+  gap: 4px;
+  margin: 0;
+}
+
+.dash .filter-toolbar .field > label,
+.dash .filter-toolbar .field__label {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.dash .filter-toolbar input:not([type='checkbox']):not([type='radio']),
+.dash .filter-toolbar select {
+  min-block-size: 34px;
+  block-size: 34px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.dash .filter-toolbar > .date-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Legend tetap terbaca pembaca layar, tetapi tidak memakan satu baris. */
+.dash .filter-toolbar > .date-range legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dash .filter-toolbar .date-range .field {
+  flex: 0 0 auto;
+  inline-size: auto;
+  margin: 0;
+}
+
+.dash .filter-toolbar .date-range .field input {
+  inline-size: 116px;
+  min-block-size: 34px;
+  block-size: 34px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+}
+
+.dash .filter-toolbar .date-range__presets {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.dash .filter-toolbar .chip {
+  min-block-size: 34px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.dash .filter-toolbar .date-range__clear {
+  align-self: flex-end;
+  min-block-size: 34px;
+  margin: 0;
+  padding-inline: 4px;
+  font-size: 12px;
+}
+
+/* Keuangan selalu menampilkan rentang tanggal; rapatkan kontrolnya agar satu
+   baris tetap muat pada lebar konten dashboard tanpa mengurangi keterbacaan. */
+.dash .filter-toolbar--finance {
+  gap: 8px 10px;
+  padding: 8px 10px;
+}
+
+.dash .filter-toolbar--finance .date-range {
+  gap: 6px;
+}
+
+.dash .filter-toolbar--finance .date-range .field input {
+  inline-size: 116px;
+}
+
+.dash .filter-toolbar--finance .date-range__presets {
+  gap: 4px;
+}
+
+.dash .filter-toolbar--finance .chip {
+  padding-inline: 9px;
+}
+
+.dash .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.dash .chip:hover {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: var(--accent-hover);
+}
+
+.dash .chip.is-active,
+.dash .chip--active {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+.dash .chip__count {
+  background: rgba(37, 99, 235, 0.12);
+  color: inherit;
+}
+
+.dash .date-range {
+  gap: 8px;
+  margin-block-end: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.dash .date-range legend {
+  padding-inline: 4px;
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dash .cal-head {
+  margin-block-end: 8px;
+}
+
+.dash .cal-head__title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dash .cal-weekdays,
+.dash .cal-grid {
+  gap: 4px;
+}
+
+.dash .cal-weekdays span {
+  font-size: 10px;
+}
+
+.dash .cal-day {
+  min-block-size: 54px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.dash .cal-day:hover {
+  border-color: #bfdbfe;
+  background: #f8fafc;
+}
+
+.dash .cal-day--today {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.dash .cal-day--selected {
+  border-color: var(--accent);
+  background: #eff6ff;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.dash .cal-day__num {
+  font-size: 11px;
+}
+
+.dash .cal-day__dots {
+  gap: 2px;
+}
+
+.dash .cal-dot {
+  inline-size: 5px;
+  block-size: 5px;
+}
+
+.dash .cal-agenda {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.dash .cal-agenda h2 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dash .cal-agenda li {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  font-size: 12px;
+}
+
+.dash .cal-agenda__kind {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--accent-hover);
+  font-size: 10px;
+}
+

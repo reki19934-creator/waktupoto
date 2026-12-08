@@ -13,6 +13,7 @@ import {
 import usePageTitle from '../hooks/usePageTitle.js'
 import DataTable from '../components/DataTable.jsx'
 import DateRangeFilter from '../components/DateRangeFilter.jsx'
+import FilterToolbar from '../components/FilterToolbar.jsx'
 import MiniStats from '../components/MiniStats.jsx'
 import PageHead from '../components/PageHead.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
@@ -20,21 +21,21 @@ import DetailDialog from '../components/DetailDialog.jsx'
 import DetailButton from '../components/DetailButton.jsx'
 import IconAction from '../components/IconAction.jsx'
 import TableActions from '../components/TableActions.jsx'
-import { DASHBOARD_PATHS as D } from '../routes/paths.js'
+import { DASHBOARD_PATHS as D, dashboardPath, orderInvoicePath } from '../routes/paths.js'
 import { inDateRange } from '../utils/filters.js'
 
 const QUICK_LINKS = [
-  { to: '/dashboard/orders', title: 'Pesanan', note: 'Verifikasi bukti transfer dan invoice.' },
-  { to: '/dashboard/klien', title: 'Klien', note: 'Kontak yang tersinkron dengan pesanan.' },
-  { to: '/dashboard/keuangan', title: 'Keuangan', note: 'Pemasukan dan pengeluaran usaha.' },
-  { to: '/dashboard/layanan', title: 'Layanan', note: 'Ubah keterangan dan gambar booth.' },
-  { to: '/dashboard/paket', title: 'Kelola paket', note: 'Atur harga, isi, dan gambar paket.' },
-  { to: '/dashboard/proyek', title: 'Kelola Acara', note: 'Perbarui dokumentasi acara.' },
-  { to: '/dashboard/templates', title: 'Template', note: 'Catatan invoice dan pesan WhatsApp.' },
+  { to: dashboardPath(D.orders), title: 'Pesanan', note: 'Verifikasi bukti transfer dan invoice.' },
+  { to: dashboardPath(D.clients), title: 'Klien', note: 'Kontak yang tersinkron dengan pesanan.' },
+  { to: dashboardPath(D.finance), title: 'Keuangan', note: 'Pemasukan dan pengeluaran usaha.' },
+  { to: dashboardPath(D.services), title: 'Layanan', note: 'Ubah keterangan dan gambar booth.' },
+  { to: dashboardPath(D.packages), title: 'Kelola paket', note: 'Atur harga, isi, dan gambar paket.' },
+  { to: dashboardPath(D.projects), title: 'Kelola Acara', note: 'Perbarui dokumentasi acara.' },
+  { to: dashboardPath(D.templates), title: 'Template', note: 'Catatan invoice dan pesan WhatsApp.' },
 ]
 
 export default function DashboardHome() {
-  const { orders, products, projects, templates, profile } = useStore()
+  const { orders, expenses, products, projects, profile } = useStore()
   const [detail, setDetail] = useState(null)
   const [range, setRange] = useState({ from: '', to: '' })
   const navigate = useNavigate()
@@ -42,8 +43,11 @@ export default function DashboardHome() {
   usePageTitle('Ringkasan')
 
   const filteredOrders = orders.filter((order) => inDateRange(order.date, range))
+  const filteredExpenses = expenses.filter((item) => inDateRange(item.date, range))
+  const expenseTotal = filteredExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
   const stats = statusBreakdown(filteredOrders)
   const finance = financeSummary(filteredOrders)
+  const netCashflow = finance.dp + finance.remaining - expenseTotal
   const activity = activityFeed(filteredOrders, 5)
   const popular = packageBreakdown(filteredOrders, products).slice(0, 4)
   const recent = [...filteredOrders].slice(0, 5)
@@ -73,9 +77,9 @@ export default function DashboardHome() {
           <IconAction
             icon="download"
             label="Buka invoice"
-            to={`${D.root}/${D.orders}/${order.id}/invoice`}
+            to={orderInvoicePath(order.id)}
           />
-          <IconAction icon="arrow-right" label="Kelola pesanan" to={`${D.root}/${D.orders}`} />
+          <IconAction icon="arrow-right" label="Kelola pesanan" to={dashboardPath(D.orders)} />
         </TableActions>
       ),
     },
@@ -94,17 +98,19 @@ export default function DashboardHome() {
         }
         actions={
           <div className="row-actions">
-            <Link className="btn btn--ghost" to="/dashboard/templates">
+            <Link className="btn btn--ghost" to={dashboardPath(D.templates)}>
               Kelola template
             </Link>
-            <Link className="btn" to="/dashboard/orders">
+            <Link className="btn" to={dashboardPath(D.orders)}>
               Lihat pesanan
             </Link>
           </div>
         }
       />
 
-      <DateRangeFilter idPrefix="home" from={range.from} to={range.to} onChange={setRange} />
+      <FilterToolbar label="Filter ringkasan">
+        <DateRangeFilter idPrefix="home" from={range.from} to={range.to} onChange={setRange} />
+      </FilterToolbar>
 
       <section className="overview__stats" aria-label="Statistik utama">
         <div className="stat">
@@ -155,7 +161,7 @@ export default function DashboardHome() {
                 Mengikuti pembayaran 30% di awal dan pelunasan H-3 dari setiap pesanan.
               </p>
             </div>
-            <Link className="btn btn--sm btn--ghost" to="/dashboard/orders">
+            <Link className="btn btn--sm btn--ghost" to={dashboardPath(D.orders)}>
               Detail pesanan
             </Link>
           </div>
@@ -164,8 +170,8 @@ export default function DashboardHome() {
             items={[
               { label: 'Sudah lunas', value: formatPrice(finance.settled) },
               { label: 'Belum ditagih', value: formatPrice(finance.outstanding) },
-              { label: 'Dibatalkan', value: formatPrice(finance.cancelled) },
-              { label: 'Template aktif', value: templates.length },
+              { label: 'Pengeluaran', value: formatPrice(expenseTotal) },
+              { label: 'Estimasi kas bersih', value: formatPrice(netCashflow) },
             ]}
           />
 
@@ -267,7 +273,7 @@ export default function DashboardHome() {
           <h2 className="panel__title" id="overview-recent-title">
             Pesanan terbaru
           </h2>
-          <Link className="btn btn--sm btn--ghost" to="/dashboard/orders">
+          <Link className="btn btn--sm btn--ghost" to={dashboardPath(D.orders)}>
             Semua pesanan
           </Link>
         </div>
@@ -305,7 +311,7 @@ export default function DashboardHome() {
             label: 'Kelola pesanan',
             onClick: () => {
               setDetail(null)
-              navigate('/dashboard/orders')
+              navigate(dashboardPath(D.orders))
             },
           },
         ]}

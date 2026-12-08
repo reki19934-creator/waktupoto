@@ -16,7 +16,7 @@ export default function Field({
     <Tag className={classes}>
       {label && <label htmlFor={htmlFor ?? id}>{label}</label>}
       {children}
-      {hint && <span className="field__label">{hint}</span>}
+      {hint && <span className="field__hint">{hint}</span>}
       {error && (
         <span className="field__error" role="alert">
           {error}

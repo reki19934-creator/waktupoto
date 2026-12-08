@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Field from '../components/Field.jsx'
 import PageHead from '../components/PageHead.jsx'
 import { useStore } from '../context/StoreContext.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
+import { PUBLIC_PATHS } from '../routes/paths.js'
 
 const emptyForm = (sortOrder = 0) => ({
   title: '',
@@ -95,9 +97,9 @@ export default function LinktreeAdmin() {
         subtitle="Atur tautan yang tampil pada halaman publik Linktree."
         actions={(
           <div className="row-actions">
-            <a className="btn btn--ghost" href="/linktree" target="_blank" rel="noreferrer">
+            <Link className="btn btn--ghost" to={PUBLIC_PATHS.linktree} target="_blank" rel="noreferrer">
               Buka halaman publik
-            </a>
+            </Link>
           </div>
         )}
       />

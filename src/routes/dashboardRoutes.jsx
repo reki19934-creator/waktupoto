@@ -1,20 +1,22 @@
+import { lazy } from 'react'
 import { Navigate } from 'react-router-dom'
 import NotFound from '../pages/NotFound.jsx'
-import DashboardHome from '../pages/DashboardHome.jsx'
-import Orders from '../pages/Orders.jsx'
-import InvoiceA4 from '../pages/InvoiceA4.jsx'
-import Clients from '../pages/Clients.jsx'
-import Finance from '../pages/Finance.jsx'
-import Calendar from '../pages/Calendar.jsx'
-import ServiceAdmin from '../pages/ServiceAdmin.jsx'
-import ProductAdmin from '../pages/ProductAdmin.jsx'
-import ProjectAdmin from '../pages/ProjectAdmin.jsx'
-import Templates from '../pages/Templates.jsx'
-import LinktreeAdmin from '../pages/LinktreeAdmin.jsx'
-import WeddingEventAdmin from '../pages/WeddingEventAdmin.jsx'
-import Profile from '../pages/Profile.jsx'
-import Settings from '../pages/Settings.jsx'
-import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P } from './paths.js'
+import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P, dashboardPath } from './paths.js'
+
+const DashboardHome = lazy(() => import('../pages/DashboardHome.jsx'))
+const Orders = lazy(() => import('../pages/Orders.jsx'))
+const InvoiceA4 = lazy(() => import('../pages/InvoiceA4.jsx'))
+const Clients = lazy(() => import('../pages/Clients.jsx'))
+const Finance = lazy(() => import('../pages/Finance.jsx'))
+const Calendar = lazy(() => import('../pages/Calendar.jsx'))
+const ServiceAdmin = lazy(() => import('../pages/ServiceAdmin.jsx'))
+const ProductAdmin = lazy(() => import('../pages/ProductAdmin.jsx'))
+const ProjectAdmin = lazy(() => import('../pages/ProjectAdmin.jsx'))
+const Templates = lazy(() => import('../pages/Templates.jsx'))
+const LinktreeAdmin = lazy(() => import('../pages/LinktreeAdmin.jsx'))
+const WeddingEventAdmin = lazy(() => import('../pages/WeddingEventAdmin.jsx'))
+const Profile = lazy(() => import('../pages/Profile.jsx'))
+const Settings = lazy(() => import('../pages/Settings.jsx'))
 
 // Rute di bawah /dashboard. Path bersifat relatif terhadap layout dashboard.
 export const dashboardRoutes = [
@@ -32,7 +34,7 @@ export const dashboardRoutes = [
   { path: D.templates, element: <Templates /> },
   { path: D.profile, element: <Profile /> },
   { path: D.settings, element: <Settings /> },
-  { path: 'products', element: <Navigate to={`${D.root}/${D.packages}`} replace /> },
+  { path: 'products', element: <Navigate to={dashboardPath(D.packages)} replace /> },
   { path: 'bag', element: <Navigate to={P.packages} replace /> },
   { path: '*', element: <NotFound /> },
 ]

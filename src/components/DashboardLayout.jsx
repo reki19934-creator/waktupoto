@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext.jsx'
 import Icon from './Icon.jsx'
-import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P } from '../routes/paths.js'
+import { DASHBOARD_PATHS as D, PUBLIC_PATHS as P, dashboardPath } from '../routes/paths.js'
 
 // Tiap jenis konten punya menu sendiri: layanan, paket, dan Acara tidak digabung.
 const NAV_GROUPS = [
@@ -41,6 +41,31 @@ const NAV_GROUPS = [
   },
 ]
 
+function DashboardNavGroups({ groupClassName, pending, onNavigate }) {
+  return NAV_GROUPS.map((group) => (
+    <div className={groupClassName} key={group.label}>
+      <p className="dash__nav-label">{group.label}</p>
+      <ul>
+        {group.items.map((section) => (
+          <li key={section.to}>
+            <NavLink
+              className="dash__link"
+              to={section.to}
+              end={section.end}
+              onClick={onNavigate}
+            >
+              {section.label}
+              {section.pending && pending > 0 && (
+                <span className="count-badge">{pending}</span>
+              )}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))
+}
+
 export default function DashboardLayout() {
   const { auth, logout, orders, settings } = useStore()
   const navigate = useNavigate()
@@ -50,7 +75,7 @@ export default function DashboardLayout() {
     ? orders.filter((order) => order.status === 'Menunggu').length
     : 0
   const currentMenuItem = NAV_GROUPS.flatMap((group) => group.items).find((item) => {
-    const target = item.end ? D.root : `${D.root}/${item.to}`
+    const target = item.end ? D.root : dashboardPath(item.to)
     return location.pathname === target || (!item.end && location.pathname.startsWith(`${target}/`))
   })
 
@@ -88,23 +113,7 @@ export default function DashboardLayout() {
         </div>
 
         <nav className="dash__nav" aria-label="Menu dashboard">
-          {NAV_GROUPS.map((group) => (
-            <div className="dash__nav-group" key={group.label}>
-              <p className="dash__nav-label">{group.label}</p>
-              <ul>
-                {group.items.map((section) => (
-                  <li key={section.to}>
-                    <NavLink className="dash__link" to={section.to} end={section.end}>
-                      {section.label}
-                      {section.pending && pending > 0 && (
-                        <span className="count-badge">{pending}</span>
-                      )}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <DashboardNavGroups groupClassName="dash__nav-group" pending={pending} />
         </nav>
 
         <details className="dash__mobile-menu" ref={mobileMenuRef}>
@@ -117,28 +126,11 @@ export default function DashboardLayout() {
           </summary>
           <div className="dash__mobile-menu-panel">
             <nav className="dash__mobile-nav" aria-label="Menu dashboard">
-              {NAV_GROUPS.map((group) => (
-                <section className="dash__mobile-nav-group" key={group.label}>
-                  <p className="dash__nav-label">{group.label}</p>
-                  <ul>
-                    {group.items.map((section) => (
-                      <li key={section.to}>
-                        <NavLink
-                          className="dash__link"
-                          to={section.to}
-                          end={section.end}
-                          onClick={closeMobileMenu}
-                        >
-                          {section.label}
-                          {section.pending && pending > 0 && (
-                            <span className="count-badge">{pending}</span>
-                          )}
-                        </NavLink>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+              <DashboardNavGroups
+                groupClassName="dash__mobile-nav-group"
+                pending={pending}
+                onNavigate={closeMobileMenu}
+              />
             </nav>
             <div className="dash__mobile-menu-footer">
               <span>Data tersimpan di Supabase.</span>
@@ -156,7 +148,15 @@ export default function DashboardLayout() {
       </aside>
 
       <div className="dash__content">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="page">
+              <p className="panel__note" role="status">Memuat halaman…</p>
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </div>
     </div>
   )

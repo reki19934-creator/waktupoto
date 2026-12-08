@@ -5,6 +5,8 @@ export const DEFAULT_PROFILE = {
   name: 'Budi Santoso',
   email: 'budi.santoso@example.com',
   joinedAt: '2023-06-14',
+  logo: '',
+  signature: '',
 }
 
 export const DEFAULT_SETTINGS = {

@@ -7,24 +7,23 @@ import DetailButton from '../components/DetailButton.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import Field from '../components/Field.jsx'
 import FilterBar from '../components/FilterBar.jsx'
-import FieldGrid from '../components/FieldGrid.jsx'
+import FilterToolbar from '../components/FilterToolbar.jsx'
 import IconAction from '../components/IconAction.jsx'
 import MiniStats from '../components/MiniStats.jsx'
-import ModalShell from '../components/ModalShell.jsx'
 import PageHead from '../components/PageHead.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import TableActions from '../components/TableActions.jsx'
+import ExpenseFormModal from '../components/finance/ExpenseFormModal.jsx'
+import {
+  EMPTY_EXPENSE,
+  EXPENSE_CATEGORIES,
+  buildFinanceDetailSections,
+  money,
+} from '../components/finance/financeUtils.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
-import { formatPrice } from '../data/products.js'
 import { financeSummary, orderFinance } from '../data/dashboard.js'
+import { downloadCsv } from '../utils/csvExport.js'
 import { inDateRange } from '../utils/filters.js'
-
-const EXPENSE_CATEGORIES = ['Operasional', 'Gaji', 'Perlengkapan', 'Transportasi', 'Marketing', 'Lainnya']
-const EMPTY = { label: '', category: 'Operasional', amount: 0, date: new Date().toISOString().slice(0, 10), note: '' }
-
-function money(value) {
-  return formatPrice(Number(value) || 0)
-}
 
 export default function Finance() {
   const { orders, expenses, saveExpense, deleteExpense } = useStore()
@@ -41,15 +40,6 @@ export default function Finance() {
     () => orders.filter((order) => order.status !== 'Dibatalkan' && order.status !== 'Ditolak'),
     [orders],
   )
-  const summary = useMemo(() => financeSummary(activeOrders), [activeOrders])
-  const expenseTotal = expenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
-  const byCategory = EXPENSE_CATEGORIES.map((category) => ({
-    category,
-    amount: expenses
-      .filter((item) => item.category === category)
-      .reduce((sum, item) => sum + (Number(item.amount) || 0), 0),
-  })).filter((item) => item.amount > 0)
-
   const income = useMemo(
     () =>
       activeOrders
@@ -58,7 +48,6 @@ export default function Finance() {
         .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? ''))),
     [activeOrders, range],
   )
-
   const visibleExpenses = useMemo(
     () =>
       expenses
@@ -70,6 +59,14 @@ export default function Finance() {
         .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? ''))),
     [expenses, range, categoryFilter],
   )
+  const summary = useMemo(() => financeSummary(income), [income])
+  const expenseTotal = visibleExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
+  const byCategory = EXPENSE_CATEGORIES.map((category) => ({
+    category,
+    amount: visibleExpenses
+      .filter((item) => item.category === category)
+      .reduce((sum, item) => sum + (Number(item.amount) || 0), 0),
+  })).filter((item) => item.amount > 0)
 
   const incomeColumns = [
     {
@@ -79,11 +76,11 @@ export default function Finance() {
       render: (order) => (
         <div>
           <strong>{order.id}</strong>
-          <span className="cell-sub">{order.customer?.name ?? '—'}</span>
+          <span className="cell-sub">{order.customer?.name ?? 'â€”'}</span>
         </div>
       ),
     },
-    { key: 'date', label: 'Tanggal', render: (order) => order.date || '—' },
+    { key: 'date', label: 'Tanggal', render: (order) => order.date || 'â€”' },
     { key: 'total', label: 'Nilai pesanan', render: (order) => money(order.total) },
     { key: 'dp', label: 'DP diterima', render: (order) => money(order.dp) },
     { key: 'remaining', label: 'Pelunasan', render: (order) => money(order.remaining) },
@@ -115,7 +112,7 @@ export default function Finance() {
         </div>
       ),
     },
-    { key: 'date', label: 'Tanggal', render: (item) => item.date || '—' },
+    { key: 'date', label: 'Tanggal', render: (item) => item.date || 'â€”' },
     { key: 'category', label: 'Kategori', render: (item) => item.category || 'Lainnya' },
     { key: 'amount', label: 'Jumlah', render: (item) => money(item.amount) },
     {
@@ -138,12 +135,12 @@ export default function Finance() {
 
   function openNew() {
     setEditingId(null)
-    setDraft({ ...EMPTY })
+    setDraft({ ...EMPTY_EXPENSE })
   }
 
   function openEdit(item) {
     setEditingId(item.id)
-    setDraft({ ...EMPTY, ...item })
+    setDraft({ ...EMPTY_EXPENSE, ...item })
   }
 
   function closeDialog() {
@@ -166,10 +163,40 @@ export default function Finance() {
   }
 
   function handleDelete(item) {
-    if (window.confirm(`Hapus pengeluaran “${item.label}”?`)) {
+    if (window.confirm(`Hapus pengeluaran â€œ${item.label}â€?`)) {
       deleteExpense(item.id)
       setDetail(null)
     }
+  }
+
+  function handleExportCsv() {
+    if (tab === 'pemasukan') {
+      downloadCsv(
+        'pemasukan-waktufoto.csv',
+        ['ID Pesanan', 'Pelanggan', 'Tanggal', 'Nilai Pesanan', 'DP', 'Pelunasan', 'Status'],
+        income.map((order) => [
+          order.id,
+          order.customer?.name ?? '',
+          order.date ?? '',
+          order.total,
+          order.dp,
+          order.remaining,
+          order.status,
+        ]),
+      )
+      return
+    }
+    downloadCsv(
+      'pengeluaran-waktufoto.csv',
+      ['Nama Pengeluaran', 'Tanggal', 'Kategori', 'Jumlah', 'Catatan'],
+      visibleExpenses.map((item) => [
+        item.label,
+        item.date ?? '',
+        item.category ?? 'Lainnya',
+        item.amount,
+        item.note ?? '',
+      ]),
+    )
   }
 
   return (
@@ -179,9 +206,14 @@ export default function Finance() {
         title="Keuangan"
         subtitle="Pemasukan dihitung otomatis dari DP 30% dan pelunasan H-3 pesanan. Pengeluaran dicatat manual di sini, lengkap dengan kategori dan catatan."
         actions={
-          <button type="button" className="btn" onClick={openNew}>
-            Tambah pengeluaran
-          </button>
+          <div className="row-actions">
+            <button type="button" className="btn btn--ghost" onClick={handleExportCsv}>
+              Ekspor CSV
+            </button>
+            <button type="button" className="btn" onClick={openNew}>
+              Tambah pengeluaran
+            </button>
+          </div>
         }
       />
 
@@ -209,44 +241,48 @@ export default function Finance() {
         </div>
       </section>
 
-      <DateRangeFilter idPrefix="f" from={range.from} to={range.to} onChange={setRange} />
-
-      <FilterBar label="Filter pengeluaran">
-        <Field id="f-category-filter" label="Kategori pengeluaran">
-          <select
-            id="f-category-filter"
-            value={categoryFilter}
-            onChange={(event) => setCategoryFilter(event.target.value)}
+      <FilterToolbar label="Filter keuangan" className="filter-toolbar--finance">
+        <FilterBar variant="tabs" role="tablist" label="Jenis transaksi">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'pemasukan'}
+            className={`chip ${tab === 'pemasukan' ? 'chip--active' : ''}`}
+            onClick={() => setTab('pemasukan')}
           >
-            {['Semua', ...EXPENSE_CATEGORIES].map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </FilterBar>
+            Pemasukan ({income.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'pengeluaran'}
+            className={`chip ${tab === 'pengeluaran' ? 'chip--active' : ''}`}
+            onClick={() => setTab('pengeluaran')}
+          >
+            Pengeluaran ({visibleExpenses.length})
+          </button>
+        </FilterBar>
 
-      <FilterBar variant="tabs" role="tablist" label="Jenis transaksi">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'pemasukan'}
-          className={`chip ${tab === 'pemasukan' ? 'chip--active' : ''}`}
-          onClick={() => setTab('pemasukan')}
-        >
-          Pemasukan ({income.length})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'pengeluaran'}
-          className={`chip ${tab === 'pengeluaran' ? 'chip--active' : ''}`}
-          onClick={() => setTab('pengeluaran')}
-        >
-          Pengeluaran ({visibleExpenses.length})
-        </button>
-      </FilterBar>
+        <DateRangeFilter idPrefix="f" from={range.from} to={range.to} onChange={setRange} />
+
+        {tab === 'pengeluaran' && (
+          <FilterBar label="Filter pengeluaran">
+            <Field id="f-category-filter" label="Kategori pengeluaran">
+              <select
+                id="f-category-filter"
+                value={categoryFilter}
+                onChange={(event) => setCategoryFilter(event.target.value)}
+              >
+                {['Semua', ...EXPENSE_CATEGORIES].map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </FilterBar>
+        )}
+      </FilterToolbar>
 
       {tab === 'pemasukan' ? (
         income.length === 0 ? (
@@ -308,124 +344,20 @@ export default function Finance() {
         </section>
       )}
 
-      <ModalShell
-        open={Boolean(draft)}
-        labelledBy="expense-dialog-title"
+      <ExpenseFormModal
+        draft={draft}
+        editingId={editingId}
         onClose={closeDialog}
-      >
-        {draft && (
-          <form className="modal__form" onSubmit={handleSave}>
-            <h2 id="expense-dialog-title" className="modal__title">
-              {editingId ? 'Ubah pengeluaran' : 'Tambah pengeluaran'}
-            </h2>
-            <FieldGrid>
-              <Field id="f-label" label="Nama pengeluaran" full>
-                <input
-                  id="f-label"
-                  name="label"
-                  value={draft.label}
-                  onChange={(event) => setDraft({ ...draft, label: event.target.value })}
-                  placeholder="Contoh: beli kertas foto"
-                  required
-                />
-              </Field>
-              <Field id="f-category" label="Kategori">
-                <select
-                  id="f-category"
-                  name="category"
-                  value={draft.category}
-                  onChange={(event) => setDraft({ ...draft, category: event.target.value })}
-                >
-                  {EXPENSE_CATEGORIES.map((category) => (
-                    <option key={category} value={category}>
-                      {category}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field id="f-amount" label="Jumlah (Rp)">
-                <input
-                  id="f-amount"
-                  name="amount"
-                  type="number"
-                  min="0"
-                  value={draft.amount}
-                  onChange={(event) => setDraft({ ...draft, amount: event.target.value })}
-                  required
-                />
-              </Field>
-              <Field id="f-date" label="Tanggal">
-                <input
-                  id="f-date"
-                  name="date"
-                  type="date"
-                  value={draft.date}
-                  onChange={(event) => setDraft({ ...draft, date: event.target.value })}
-                  required
-                />
-              </Field>
-              <Field id="f-note" label="Catatan" full>
-                <textarea
-                  id="f-note"
-                  name="note"
-                  rows="3"
-                  value={draft.note}
-                  onChange={(event) => setDraft({ ...draft, note: event.target.value })}
-                />
-              </Field>
-            </FieldGrid>
-            <div className="modal__actions">
-              <button type="button" className="btn btn--ghost" onClick={closeDialog}>
-                Batal
-              </button>
-              <button type="submit" className="btn">
-                {editingId ? 'Simpan perubahan' : 'Simpan pengeluaran'}
-              </button>
-            </div>
-          </form>
-        )}
-      </ModalShell>
+        onSave={handleSave}
+        onChange={setDraft}
+      />
 
       <DetailDialog
         open={Boolean(detail)}
         title={detail?.type === 'income' ? detail.data?.id : detail?.data?.label ?? ''}
         eyebrow={detail?.type === 'income' ? 'Detail pemasukan' : 'Detail pengeluaran'}
         onClose={() => setDetail(null)}
-        sections={
-          detail?.type === 'income'
-            ? [
-                {
-                  title: 'Pesanan',
-                  items: detail.data && [
-                    { label: 'Pelanggan', value: detail.data.customer?.name || '—' },
-                    { label: 'WhatsApp', value: detail.data.customer?.phone || '—' },
-                    { label: 'Tanggal acara', value: detail.data.date || '—' },
-                    { label: 'Lokasi', value: detail.data.location || '—' },
-                    { label: 'Status', value: <StatusBadge status={detail.data.status} /> },
-                  ],
-                },
-                {
-                  title: 'Keuangan',
-                  items: detail.data && [
-                    { label: 'Nilai pesanan', value: money(orderFinance(detail.data).total) },
-                    { label: 'DP 30%', value: money(orderFinance(detail.data).dp) },
-                    { label: 'Pelunasan H-3', value: money(orderFinance(detail.data).remaining) },
-                    { label: 'Catatan', value: detail.data.note || '—' },
-                  ],
-                },
-              ]
-            : [
-                {
-                  title: 'Transaksi',
-                  items: detail?.data && [
-                    { label: 'Kategori', value: detail.data.category || 'Lainnya' },
-                    { label: 'Tanggal', value: detail.data.date || '—' },
-                    { label: 'Jumlah', value: money(detail.data.amount) },
-                    { label: 'Catatan', value: detail.data.note || '—' },
-                  ],
-                },
-              ]
-        }
+        sections={buildFinanceDetailSections(detail)}
       />
     </div>
   )

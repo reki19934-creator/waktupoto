@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext.jsx'
 import DataTable from '../components/DataTable.jsx'
 import DateRangeFilter from '../components/DateRangeFilter.jsx'
@@ -7,37 +7,38 @@ import DetailDialog from '../components/DetailDialog.jsx'
 import DetailButton from '../components/DetailButton.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import Field from '../components/Field.jsx'
-import FieldGrid from '../components/FieldGrid.jsx'
 import FilterBar from '../components/FilterBar.jsx'
+import FilterToolbar from '../components/FilterToolbar.jsx'
 import IconAction from '../components/IconAction.jsx'
 import MiniStats from '../components/MiniStats.jsx'
-import ModalShell from '../components/ModalShell.jsx'
 import PageHead from '../components/PageHead.jsx'
 import SearchField from '../components/SearchField.jsx'
-import StatusBadge from '../components/StatusBadge.jsx'
 import TableActions from '../components/TableActions.jsx'
+import ClientFormModal from '../components/clients/ClientFormModal.jsx'
+import SettlementModal from '../components/clients/SettlementModal.jsx'
+import {
+  EMPTY_CLIENT,
+  buildClientDetailSections,
+  newClientId,
+  phoneKey,
+} from '../components/clients/clientUtils.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { formatPrice } from '../data/products.js'
 import { orderFinance } from '../data/dashboard.js'
 import { waLink } from '../data/brand.js'
-import { DASHBOARD_PATHS as D } from '../routes/paths.js'
+import { DASHBOARD_PATHS as D, dashboardPath, orderInvoicePath } from '../routes/paths.js'
+import { downloadCsv } from '../utils/csvExport.js'
 import { dateOf, inDateRange, todayISO } from '../utils/filters.js'
-
-const EMPTY = { name: '', phone: '', email: '', address: '', notes: '' }
-
-function newClientId() {
-  return `klien-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`
-}
-
-function phoneKey(value) {
-  return String(value ?? '').replace(/\D/g, '')
-}
+import { fileToProofDataUrl } from '../utils/imageUpload.js'
 
 export default function Clients() {
-  const { clients, orders, saveClient, deleteClient } = useStore()
+  const { clients, orders, saveClient, deleteClient, settleOrder, profile } = useStore()
   const [draft, setDraft] = useState(null)
   const [editingId, setEditingId] = useState(null)
   const [detail, setDetail] = useState(null)
+  const [settlementOpen, setSettlementOpen] = useState(false)
+  const [settlementDraft, setSettlementDraft] = useState(null)
+  const [settlementError, setSettlementError] = useState('')
   const [query, setQuery] = useState('')
   const [range, setRange] = useState({ from: '', to: '' })
   const [orderFilter, setOrderFilter] = useState('Semua')
@@ -69,15 +70,12 @@ export default function Clients() {
       (orderFilter === 'Belum memesan' && !hasOrders)
     return matchesStatus && inDateRange(clientDate(client), range) && text.includes(query.toLowerCase())
   })
-  const withOrders = clients.filter((client) =>
-    orders.some((order) => phoneKey(order.customer?.phone) === phoneKey(client.phone) && phoneKey(client.phone)),
-  ).length
-  const totalValue = clients.reduce((sum, client) => {
-    const value = orders
-      .filter((order) => phoneKey(order.customer?.phone) === phoneKey(client.phone) && phoneKey(client.phone))
-      .reduce((acc, order) => acc + orderFinance(order).total, 0)
-    return sum + value
-  }, 0)
+  const withOrders = clients.filter((client) => relatedOrders(client).length > 0).length
+  const totalValue = clients.reduce(
+    (sum, client) =>
+      sum + relatedOrders(client).reduce((acc, order) => acc + orderFinance(order).total, 0),
+    0,
+  )
 
   const columns = [
     {
@@ -93,16 +91,9 @@ export default function Clients() {
         </div>
       ),
     },
-    { key: 'phone', label: 'WhatsApp', render: (client) => client.phone || '—' },
-    { key: 'email', label: 'Email', render: (client) => client.email || '—' },
-    {
-      key: 'orders',
-      label: 'Pesanan',
-      render: (client) =>
-        orders.filter(
-          (order) => phoneKey(order.customer?.phone) === phoneKey(client.phone) && phoneKey(client.phone),
-        ).length,
-    },
+    { key: 'phone', label: 'WhatsApp', render: (client) => client.phone || 'â€”' },
+    { key: 'email', label: 'Email', render: (client) => client.email || 'â€”' },
+    { key: 'orders', label: 'Pesanan', render: (client) => relatedOrders(client).length },
     {
       key: 'action',
       label: 'Aksi',
@@ -123,12 +114,12 @@ export default function Clients() {
 
   function openNew() {
     setEditingId(null)
-    setDraft({ ...EMPTY })
+    setDraft({ ...EMPTY_CLIENT })
   }
 
   function openEdit(client) {
     setEditingId(client.id)
-    setDraft({ ...EMPTY, ...client })
+    setDraft({ ...EMPTY_CLIENT, ...client })
   }
 
   function closeDialog() {
@@ -156,17 +147,14 @@ export default function Clients() {
   }
 
   function handleDelete(client) {
-    if (window.confirm(`Hapus klien “${client.name}”? Pesanan yang sudah ada tidak berubah.`)) {
+    if (window.confirm(`Hapus klien â€œ${client.name}â€? Pesanan yang sudah ada tidak berubah.`)) {
       deleteClient(client.id)
       setDetail(null)
     }
   }
 
   const detailOrders = detail
-    ? orders
-        .filter(
-          (order) => phoneKey(order.customer?.phone) === phoneKey(detail.phone) && phoneKey(detail.phone),
-        )
+    ? relatedOrders(detail)
         .slice()
         .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')))
     : []
@@ -186,18 +174,67 @@ export default function Clients() {
   )
   const latestInvoiceOrder = activeDetailOrders[0]
 
-  function openInvoice(order) {
+  function openSettlement(order) {
     if (!order) return
-    navigate(`${D.root}/${D.orders}/${order.id}/invoice`)
+    setSettlementDraft({
+      orderId: order.id,
+      amount: orderFinance(order).remaining,
+      date: todayISO(),
+      proof: null,
+      proofName: '',
+    })
+    setSettlementError('')
+    setSettlementOpen(true)
   }
 
-  function invoiceLink(order) {
-    return (
-      <>
-        <Link to={`${D.root}/${D.orders}/${order.id}/invoice`}>Invoice</Link>
-        {' · '}
-        {order.status ?? '—'}
-      </>
+  async function handleSettlementProof(event) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    try {
+      const { dataUrl } = await fileToProofDataUrl(file)
+      setSettlementDraft((prev) => ({ ...prev, proof: dataUrl, proofName: file.name }))
+      setSettlementError('')
+    } catch (cause) {
+      setSettlementError(cause?.message || 'Bukti transfer gagal diproses.')
+    }
+  }
+
+  async function handleSettlementSubmit(event) {
+    event.preventDefault()
+    if (!settlementDraft?.proof) {
+      setSettlementError('Unggah bukti transfer pelunasan.')
+      return
+    }
+    const amount = Number(settlementDraft.amount) || 0
+    if (amount <= 0) {
+      setSettlementError('Nominal pelunasan harus lebih dari Rp0.')
+      return
+    }
+    const saved = await settleOrder(
+      settlementDraft.orderId,
+      { amount, date: settlementDraft.date, proof: settlementDraft.proof },
+      profile.name,
+    )
+    if (!saved) {
+      setSettlementError('Pelunasan gagal disimpan. Coba lagi.')
+      return
+    }
+    setSettlementOpen(false)
+    setSettlementDraft(null)
+  }
+
+  function handleExportCsv() {
+    downloadCsv(
+      'klien-waktufoto.csv',
+      ['Nama', 'WhatsApp', 'Email', 'Alamat', 'Jumlah Pesanan', 'Catatan'],
+      visible.map((client) => [
+        client.name,
+        client.phone,
+        client.email ?? '',
+        client.address ?? '',
+        relatedOrders(client).length,
+        client.notes ?? '',
+      ]),
     )
   }
 
@@ -208,9 +245,14 @@ export default function Clients() {
         title="Kelola klien"
         subtitle="Arsip kontak sekaligus sumber data pesanan. Saat membuat pesanan, klien bisa dipilih agar nama, telepon, dan alamat terisi otomatis. Klien baru dari pesanan juga tersimpan di sini."
         actions={
-          <button type="button" className="btn" onClick={openNew}>
-            Tambah klien
-          </button>
+          <div className="row-actions">
+            <button type="button" className="btn btn--ghost" onClick={handleExportCsv}>
+              Ekspor CSV
+            </button>
+            <button type="button" className="btn" onClick={openNew}>
+              Tambah klien
+            </button>
+          </div>
         }
       />
 
@@ -224,33 +266,35 @@ export default function Clients() {
         ]}
       />
 
-      <FilterBar variant="single" label="Cari klien">
-        <SearchField
-          id="c-search"
-          label="Cari klien"
-          value={query}
-          onChange={setQuery}
-          placeholder="Nama, WhatsApp, atau email"
-        />
-      </FilterBar>
+      <FilterToolbar label="Filter klien">
+        <FilterBar variant="single" label="Cari klien">
+          <SearchField
+            id="c-search"
+            label="Cari klien"
+            value={query}
+            onChange={setQuery}
+            placeholder="Nama, WhatsApp, atau email"
+          />
+        </FilterBar>
 
-      <DateRangeFilter idPrefix="c" from={range.from} to={range.to} onChange={setRange} />
+        <DateRangeFilter idPrefix="c" from={range.from} to={range.to} onChange={setRange} />
 
-      <FilterBar label="Filter pesanan klien">
-        <Field id="c-order-filter" label="Status pesanan">
-          <select
-            id="c-order-filter"
-            value={orderFilter}
-            onChange={(event) => setOrderFilter(event.target.value)}
-          >
-            {['Semua', 'Pernah memesan', 'Belum memesan'].map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </FilterBar>
+        <FilterBar label="Filter pesanan klien">
+          <Field id="c-order-filter" label="Status pesanan">
+            <select
+              id="c-order-filter"
+              value={orderFilter}
+              onChange={(event) => setOrderFilter(event.target.value)}
+            >
+              {['Semua', 'Pernah memesan', 'Belum memesan'].map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </FilterBar>
+      </FilterToolbar>
 
       {clients.length === 0 ? (
         <EmptyState
@@ -273,125 +317,42 @@ export default function Clients() {
         />
       )}
 
-      <ModalShell open={Boolean(draft)} labelledBy="client-dialog-title" onClose={closeDialog}>
-        {draft && (
-          <form className="modal__form" onSubmit={handleSave}>
-            <h2 id="client-dialog-title" className="modal__title">
-              {editingId ? 'Ubah klien' : 'Tambah klien'}
-            </h2>
-            <FieldGrid>
-              <Field id="c-name" label="Nama klien" full>
-                <input
-                  id="c-name"
-                  name="name"
-                  value={draft.name}
-                  onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                  required
-                />
-              </Field>
-              <Field id="c-phone" label="Nomor WhatsApp">
-                <input
-                  id="c-phone"
-                  name="phone"
-                  value={draft.phone}
-                  onChange={(event) => setDraft({ ...draft, phone: event.target.value })}
-                  placeholder="0812…"
-                  required
-                />
-              </Field>
-              <Field id="c-email" label="Email">
-                <input
-                  id="c-email"
-                  name="email"
-                  type="email"
-                  value={draft.email}
-                  onChange={(event) => setDraft({ ...draft, email: event.target.value })}
-                  placeholder="opsional"
-                />
-              </Field>
-              <Field id="c-address" label="Alamat" full>
-                <input
-                  id="c-address"
-                  name="address"
-                  value={draft.address}
-                  onChange={(event) => setDraft({ ...draft, address: event.target.value })}
-                />
-              </Field>
-              <Field id="c-notes" label="Catatan" full>
-                <textarea
-                  id="c-notes"
-                  name="notes"
-                  rows="3"
-                  value={draft.notes}
-                  onChange={(event) => setDraft({ ...draft, notes: event.target.value })}
-                />
-              </Field>
-            </FieldGrid>
-            <div className="modal__actions">
-              <button type="button" className="btn btn--ghost" onClick={closeDialog}>
-                Batal
-              </button>
-              <button type="submit" className="btn">
-                {editingId ? 'Simpan perubahan' : 'Simpan klien'}
-              </button>
-            </div>
-          </form>
-        )}
-      </ModalShell>
+      <ClientFormModal
+        draft={draft}
+        editingId={editingId}
+        onClose={closeDialog}
+        onSave={handleSave}
+        onChange={setDraft}
+      />
+
+      <SettlementModal
+        open={settlementOpen}
+        draft={settlementDraft}
+        error={settlementError}
+        orders={activeDetailOrders}
+        onClose={() => setSettlementOpen(false)}
+        onChange={setSettlementDraft}
+        onProofChange={handleSettlementProof}
+        onSubmit={handleSettlementSubmit}
+      />
 
       <DetailDialog
         open={Boolean(detail)}
         title={detail?.name ?? ''}
         eyebrow="Detail klien"
         onClose={() => setDetail(null)}
-        sections={[
-          {
-            title: 'Kontak',
-            items: detail && [
-              { label: 'WhatsApp', value: detail.phone || '—' },
-              { label: 'Email', value: detail.email || '—' },
-              { label: 'Alamat', value: detail.address || '—' },
-              { label: 'Catatan', value: detail.notes || '—' },
-            ],
-          },
-          {
-            title: `Pesanan terkait (${detailOrders.length})`,
-            items: detailOrders.map((order) => ({
-              label: order.id,
-              value: `${order.customer?.name ?? '—'} · ${formatPrice(orderFinance(order).total)}`,
-            })),
-            empty: 'Belum ada pesanan untuk klien ini.',
-          },
-          {
-            title: 'Ringkasan pembayaran',
-            items: [
-              { label: 'Total tagihan', value: formatPrice(detailFinance.total) },
-              { label: 'DP diterima (30%)', value: formatPrice(detailFinance.dp) },
-              { label: 'Sisa pembayaran', value: formatPrice(detailFinance.remaining) },
-            ],
-            empty: 'Tidak ada pembayaran yang dihitung untuk klien ini.',
-          },
-          {
-            title: 'Tagihan & invoice per pesanan',
-            items: activeDetailOrders.map((order) => {
-              const money = orderFinance(order)
-              return {
-                label: `${order.id} · ${formatPrice(money.total)}`,
-                value: (
-                  <>
-                    DP {formatPrice(money.dp)} · Sisa {formatPrice(money.remaining)} · {invoiceLink(order)}
-                  </>
-                ),
-              }
-            }),
-            empty: 'Belum ada invoice untuk klien ini.',
-          },
-        ]}
+        sections={buildClientDetailSections(detail, detailOrders, activeDetailOrders, detailFinance)}
         actions={[
           ...(latestInvoiceOrder
-            ? [{ label: 'Invoice terbaru', onClick: () => openInvoice(latestInvoiceOrder) }]
+            ? [
+                {
+                  label: 'Invoice terbaru',
+                  onClick: () => navigate(orderInvoicePath(latestInvoiceOrder.id)),
+                },
+                { label: 'Catat pelunasan', onClick: () => openSettlement(latestInvoiceOrder) },
+              ]
             : []),
-          { label: 'Buka keuangan', onClick: () => navigate(`${D.root}/${D.finance}`) },
+          { label: 'Buka keuangan', onClick: () => navigate(dashboardPath(D.finance)) },
           ...(detail?.phone
             ? [
                 {

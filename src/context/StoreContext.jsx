@@ -478,6 +478,55 @@ export function StoreProvider({ children }) {
     [orders],
   )
 
+  const settleOrder = useCallback(
+    async (id, settlement, by) => {
+      const current = orders.find((order) => order.id === id)
+      if (!current) return false
+
+      const originalRemaining = Number(
+        current.totals?.remaining ?? current.total - (current.totals?.dp ?? current.total * 0.3),
+      )
+      const settlementAmount = Number(settlement.amount) || 0
+      const nextRemaining = Math.max(0, originalRemaining - settlementAmount)
+
+      const prepared = await prepareAssets(
+        {
+          ...current,
+          settlement: {
+            amount: Math.max(0, Number(settlement.amount) || 0),
+            date: settlement.date || new Date().toISOString().slice(0, 10),
+            proof: settlement.proof || null,
+          },
+          totals: {
+            ...(current.totals ?? {}),
+            total: current.total,
+            dp: Number(current.totals?.dp ?? current.total * 0.3),
+            remaining: nextRemaining,
+          },
+          status: nextRemaining === 0 ? 'Selesai' : 'Disetujui',
+          statusLog: [
+            ...(current.statusLog ?? []),
+            {
+              status: nextRemaining === 0 ? 'Selesai' : 'Disetujui',
+              at: new Date().toISOString(),
+              by: by || 'Admin',
+              reason: 'Pelunasan dan bukti transfer dicatat',
+            },
+          ],
+        },
+        'orders',
+      )
+
+      const { error } = await supabase.from('orders').upsert(orderPayload(prepared))
+      logError('orders', error)
+      if (error) return false
+
+      setOrders((prev) => prev.map((order) => (order.id === id ? prepared : order)))
+      return true
+    },
+    [orders],
+  )
+
   const saveTemplate = useCallback(
     async (template) => {
       const next = await prepareAssets(template, 'templates')
@@ -550,7 +599,8 @@ export function StoreProvider({ children }) {
   }, [])
 
   const saveProfile = useCallback(
-    async (next) => {
+    async (draft) => {
+      const next = await prepareAssets(draft, 'profiles')
       setProfile(next)
       const user = supabase.auth.getUser ? (await supabase.auth.getUser()).data.user : null
       setAuth((prev) =>
@@ -815,6 +865,7 @@ export function StoreProvider({ children }) {
     saveOrder,
     deleteOrder,
     setOrderStatus,
+    settleOrder,
     saveTemplate,
     deleteTemplate,
     saveClient,

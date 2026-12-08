@@ -1,0 +1,697 @@
+/* ---------- 13. Mode gelap ---------- */
+
+[data-theme='dark'] .dash .stat--accent,
+[data-theme='dark'] .dash .overview__stats .stat--accent {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(37, 99, 235, 0.14);
+}
+
+[data-theme='dark'] .dash .btn--ghost {
+  border-color: var(--border);
+  background: var(--bg);
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .dash .btn--ghost:hover {
+  border-color: #3b4a63;
+  background: #1a2740;
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .dash .icon-action,
+[data-theme='dark'] .dash .btn-box-read {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: rgba(37, 99, 235, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .dash .icon-action:hover,
+[data-theme='dark'] .dash .btn-box-read:hover {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: rgba(37, 99, 235, 0.26);
+  color: #bfdbfe;
+}
+
+[data-theme='dark'] .dash .btn-box-edit,
+[data-theme='dark'] .dash .icon-action--edit {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+}
+
+[data-theme='dark'] .dash .btn-box-edit:hover,
+[data-theme='dark'] .dash .icon-action--edit:hover {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.24);
+  color: #fde68a;
+}
+
+[data-theme='dark'] .dash .btn-box-delete,
+[data-theme='dark'] .dash .icon-action--danger {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(220, 38, 38, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .dash .btn-box-delete:hover,
+[data-theme='dark'] .dash .icon-action--danger:hover {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(220, 38, 38, 0.26);
+  color: #fecaca;
+}
+
+[data-theme='dark'] .dash .btn-box-wa,
+[data-theme='dark'] .dash .btn-box-add,
+[data-theme='dark'] .dash .icon-action--primary {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(5, 150, 105, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .dash .btn-box-wa:hover,
+[data-theme='dark'] .dash .btn-box-add:hover,
+[data-theme='dark'] .dash .icon-action--primary:hover {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(5, 150, 105, 0.26);
+  color: #a7f3d0;
+}
+
+[data-theme='dark'] .dash .badge {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .dash .badge--menunggu,
+[data-theme='dark'] .dash .badge--pending,
+[data-theme='dark'] .dash .badge--processing {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+[data-theme='dark'] .dash .badge--disetujui,
+[data-theme='dark'] .dash .badge--selesai,
+[data-theme='dark'] .dash .badge--paid,
+[data-theme='dark'] .dash .badge--delivered {
+  background: rgba(22, 163, 74, 0.2);
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .dash .badge--dikirim,
+[data-theme='dark'] .dash .badge--shipped {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .dash .badge--dibatalkan,
+[data-theme='dark'] .dash .badge--cancelled,
+[data-theme='dark'] .dash .badge--ditolak {
+  background: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .dash .notice--pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+}
+
+[data-theme='dark'] .dash .empty-state {
+  border-color: #334155;
+}
+
+[data-theme='dark'] .dash .saved-flag {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(22, 163, 74, 0.16);
+  color: #86efac;
+}
+
+[data-theme='dark'] .dash .table tbody tr:hover > * {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme='dark'] .dash .table thead th {
+  background: var(--bg-secondary);
+}
+
+[data-theme='dark'] .dash .table-wrap {
+  border-color: var(--border);
+}
+
+[data-theme='dark'] .dash .avatar {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .dash .tag-list code,
+[data-theme='dark'] .dash .cal-agenda__kind,
+[data-theme='dark'] .dash .chip.is-active,
+[data-theme='dark'] .dash .chip--active {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .dash .quick-card:hover,
+[data-theme='dark'] .dash .chip:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(37, 99, 235, 0.12);
+}
+
+/* ---------- 14. Responsif ---------- */
+
+@media (max-width: 1100px) {
+  .dash .overview__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Di bawah lebar ini sidebar pindah ke atas agar tabel tidak terhimpit. */
+@media (max-width: 900px) {
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 10px 24px;
+  }
+
+  .dash__side {
+    position: static;
+    max-block-size: none;
+    padding: 10px;
+  }
+
+  .dash__user {
+    padding-block-end: 8px;
+    margin-block-end: 6px;
+  }
+
+  .dash__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .dash__nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .dash__nav-group + .dash__nav-group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dash__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .dash__nav-label,
+  .dash__side-note {
+    display: none;
+  }
+
+  .dash__link {
+    min-height: 30px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .dash__signout {
+    inline-size: auto;
+    margin-block-start: 6px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dash .page-head {
+    align-items: flex-start;
+    gap: 8px;
+    margin-block-end: 10px;
+  }
+
+  .dash .page-title {
+    font-size: 20px;
+  }
+
+  .dash .page-sub {
+    font-size: 12px;
+  }
+
+  .dash .panel {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .dash .panel__title,
+  .dash .panel__head .panel__title {
+    font-size: 14px;
+  }
+
+  .dash .panel__note,
+  .dash .panel__head .panel__note {
+    font-size: 11.5px;
+  }
+
+  .dash .overview__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .dash .filter-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .dash .filter-bar--single {
+    max-inline-size: none;
+  }
+
+  .dash .filter-toolbar {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .dash .filter-toolbar > .filter-bar--single,
+  .dash .filter-toolbar > .date-range {
+    flex: 1 1 100%;
+    max-inline-size: none;
+  }
+
+  .dash .filter-toolbar .date-range .field {
+    flex: 1 1 110px;
+  }
+
+  .dash .filter-toolbar .date-range .field input {
+    inline-size: 100%;
+  }
+
+  .dash .filter-toolbar .date-range__presets {
+    flex: 1 1 100%;
+  }
+
+  .dash .filter-toolbar > .filter-bar > .field {
+    flex: 1 1 140px;
+    min-inline-size: 0;
+  }
+
+  /* Placeholder sudah menyebut isi pencarian; label cukup untuk pembaca layar. */
+  .dash .filter-toolbar > .filter-bar--single .field > label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .dash input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  .dash select,
+  .dash textarea {
+    min-block-size: 40px;
+    font-size: 16px;
+  }
+
+  .dash .btn {
+    min-block-size: 36px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+
+  .dash .btn--sm {
+    min-block-size: 32px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .dash .table-wrap {
+    max-block-size: none;
+  }
+
+  .dash .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .dash .modal__form,
+  .dash .modal__body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dash {
+    padding: 8px 8px 20px;
+  }
+
+  /* Di ponsel sidebar menjadi bar tipis: identitas + menu ringkas. */
+  .dash__side {
+    position: sticky;
+    inset-block-start: 6px;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 10px;
+    max-block-size: none;
+    overflow: visible;
+    padding: 8px 10px;
+  }
+
+  .dash__user {
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .dash__nav,
+  .dash__side-note,
+  .dash .dash__signout {
+    display: none;
+  }
+
+  .dash__mobile-menu {
+    display: block;
+  }
+
+  .dash .page-title {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .dash .page-sub {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .dash .pd-eyebrow {
+    font-size: 9px;
+  }
+
+  .dash .page-head .row-actions,
+  .dash .page-head__actions {
+    inline-size: 100%;
+  }
+
+  .dash .panel {
+    padding: 10px;
+    margin-block-end: 8px;
+  }
+
+  .dash .panel__head {
+    margin-block-end: 8px;
+    padding-block-end: 8px;
+  }
+
+  .dash .overview__stats {
+    gap: 6px;
+    margin-block-end: 8px;
+  }
+
+  .dash .overview__stats .stat {
+    padding: 8px 9px;
+  }
+
+  .dash .stat__value {
+    font-size: 15px;
+  }
+
+  .dash .stat__label {
+    font-size: 10px;
+  }
+
+  .dash .mini-stats {
+    gap: 6px;
+  }
+
+  .dash .mini-stat {
+    padding: 8px;
+  }
+
+  .dash .mini-stat strong {
+    font-size: 13px;
+  }
+
+  .dash .table-meta {
+    margin-block-end: 6px;
+    font-size: 11px;
+  }
+
+  .dash .icon-action,
+  .dash .btn-box-read,
+  .dash .btn-box-edit,
+  .dash .btn-box-delete,
+  .dash .btn-box-wa,
+  .dash .btn-box-add {
+    inline-size: 30px;
+    block-size: 30px;
+    min-inline-size: 30px;
+    min-block-size: 30px;
+  }
+
+  .dash .modal {
+    inline-size: calc(100vw - 16px);
+  }
+
+  .dash .detail-modal__head,
+  .dash .detail-modal__body,
+  .dash .detail-modal__actions {
+    padding-inline: 14px;
+  }
+}
+
+@media (pointer: coarse) {
+  .dash .icon-action,
+  .dash .btn-box-read,
+  .dash .btn-box-edit,
+  .dash .btn-box-delete,
+  .dash .btn-box-wa,
+  .dash .btn-box-add {
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+
+  .dash .quick-filters .chip,
+  .dash .chip {
+    min-block-size: 34px;
+  }
+}
+
+/* Tabel menjadi kartu pada ruang sempit; garis grid dilepas. */
+@container table (width < 480px) {
+  .dash .table {
+    display: block;
+    min-inline-size: 0;
+    border: 0;
+    font-size: 12.5px;
+  }
+
+  .dash .table thead {
+    display: none;
+  }
+
+  .dash .table tbody {
+    display: block;
+  }
+
+  /* Satu baris = satu kartu: judul penuh, lalu field dua kolom, aksi di kaki. */
+  .dash .table tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block-end: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+  }
+
+  .dash .table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .dash .table tbody th,
+  .dash .table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 7px 10px;
+    border: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Nominal dan daftar item tetap satu baris agar nilai tidak pecah ke bawah.
+     Konten panjang dipotong dengan ellipsis, bukan dipaksa melebar keluar kartu. */
+  .dash .table th.is-numeric,
+  .dash .table td.is-numeric,
+  .dash .table td[data-label='Total'],
+  .dash .table td[data-label^='Total '],
+  .dash .table td[data-label^='Nilai'],
+  .dash .table td[data-label^='DP'],
+  .dash .table td[data-label^='Pelunasan'],
+  .dash .table td[data-label='Jumlah'],
+  .dash .table td[data-label='Harga'],
+  .dash .table td[data-label='Stok'],
+  .dash .table td[data-label^='Sisa'],
+  .dash .table .cell-items {
+    min-inline-size: 0;
+    overflow: hidden;
+    overflow-wrap: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
+  }
+
+  /* Kolom utama menjadi judul kartu. */
+  .dash .table tbody th {
+    position: static;
+    grid-column: 1 / -1;
+    display: block;
+    padding-block: 8px;
+    padding-inline-end: 56px;
+    border-radius: 0;
+    background: var(--bg-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .dash .table tbody th::before {
+    display: inline;
+    margin: 0 6px 0 0;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Nomor urut kecil di sudut kanan atas kartu. */
+  .dash .table tbody td.col-no {
+    position: absolute;
+    inset-block-start: 7px;
+    inset-inline-end: 10px;
+    display: block;
+    padding: 0;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .dash .table tbody td.col-no::before {
+    content: 'No ';
+    position: static;
+    margin: 0;
+  }
+
+  /* Label field kecil di atas nilainya. */
+  .dash .table tbody td::before {
+    display: block;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  /* Baris aksi menjadi kaki kartu. */
+  .dash .table tbody td.col-action {
+    grid-column: 1 / -1;
+    display: block;
+    padding: 6px 10px;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .dash .table tbody td.col-action::before {
+    display: none;
+  }
+
+  .dash .table .table-actions,
+  .dash .table .row-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .dash .table tbody tr:hover > * {
+    background: transparent;
+  }
+
+  .dash .table tbody th:hover,
+  .dash .table tbody tr:hover > th {
+    background: var(--bg-secondary);
+  }
+
+  .dash .table .cell-items {
+    max-inline-size: none;
+    white-space: normal;
+  }
+
+  .dash .table th.is-numeric,
+  .dash .table td.is-numeric,
+  .dash .table td[data-label^='Total'],
+  .dash .table td[data-label^='Nilai'],
+  .dash .table td[data-label^='DP'],
+  .dash .table td[data-label^='Pelunasan'],
+  .dash .table td[data-label='Jumlah'],
+  .dash .table td[data-label='Harga'],
+  .dash .table td[data-label='Stok'],
+  .dash .table td[data-label^='Sisa'] {
+    text-align: left;
+  }
+}
+
+/* ---------- 15. Cetak ---------- */
+
+@media print {
+  .app--dashboard,
+  .app--dashboard > .main,
+  .dash {
+    background: #fff !important;
+  }
+
+  .dash {
+    display: block;
+    padding: 0;
+  }
+
+  .dash__side,
+  .dash .row-actions,
+  .dash .page-head__actions,
+  .dash .invoice-toolbar {
+    display: none !important;
+  }
+
+  .dash .panel,
+  .dash .stat,
+  .dash .table-wrap,
+  .dash .modal {
+    box-shadow: none !important;
+  }
+
+  .dash .table,
+  .dash .table th,
+  .dash .table td {
+    border-color: #cbd5e1 !important;
+  }
+}

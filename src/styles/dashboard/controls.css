@@ -1,0 +1,367 @@
+/* ---------- 5. Tombol ---------- */
+
+.dash .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.22);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash .btn:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.45);
+  transform: none;
+}
+
+.dash .btn:active {
+  transform: translateY(1px);
+}
+
+.dash .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.dash .btn--ghost {
+  border-color: var(--border);
+  background: var(--bg);
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dash .btn--ghost:hover {
+  border-color: #cbd5e1;
+  background: var(--bg-secondary);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.dash .btn--danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(220, 38, 38, 0.22);
+}
+
+.dash .btn--danger:hover {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #fff;
+}
+
+.dash .btn--sm {
+  min-block-size: 30px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.dash .btn .icon {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+/* Tombol aksi tabel: kecil, tenang, berwarna lembut sesuai aksi. */
+.dash .icon-action,
+.dash .btn-box-read,
+.dash .btn-box-edit,
+.dash .btn-box-delete,
+.dash .btn-box-wa,
+.dash .btn-box-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 4px;
+  inline-size: 28px;
+  block-size: 28px;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dash .icon-action svg,
+.dash .btn-box-read svg,
+.dash .btn-box-edit svg,
+.dash .btn-box-delete svg,
+.dash .btn-box-wa svg,
+.dash .btn-box-add svg {
+  inline-size: 14px;
+  block-size: 14px;
+  color: currentColor;
+}
+
+.dash .icon-action:hover,
+.dash .btn-box-read:hover,
+.dash .btn-box-edit:hover,
+.dash .btn-box-delete:hover,
+.dash .btn-box-wa:hover,
+.dash .btn-box-add:hover {
+  text-decoration: none;
+  transform: none;
+}
+
+/* Baca / detail / invoice — biru. */
+.dash .icon-action,
+.dash .btn-box-read {
+  border-color: #dbeafe;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dash .icon-action:hover,
+.dash .btn-box-read:hover {
+  border-color: #bfdbfe;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Ubah — amber. */
+.dash .btn-box-edit,
+.dash .icon-action--edit {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.dash .btn-box-edit:hover,
+.dash .icon-action--edit:hover {
+  border-color: #fcd34d;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Hapus / batal — merah. */
+.dash .btn-box-delete,
+.dash .icon-action--danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.dash .btn-box-delete:hover,
+.dash .icon-action--danger:hover {
+  border-color: #fca5a5;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* WhatsApp / tambah / setujui — hijau. */
+.dash .btn-box-wa,
+.dash .btn-box-add,
+.dash .icon-action--primary {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.dash .btn-box-wa:hover,
+.dash .btn-box-add:hover,
+.dash .icon-action--primary:hover {
+  border-color: #6ee7b7;
+  background: #d1fae5;
+  color: #047857;
+}
+
+.dash .link-btn {
+  min-block-size: 20px;
+  padding: 2px 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dash .link-btn--danger {
+  color: var(--danger);
+}
+
+/* ---------- 6. Formulir ---------- */
+
+.dash .field {
+  margin: 0;
+  gap: 5px;
+}
+
+.dash .field label,
+.dash .field__label {
+  margin: 0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dash .field__hint {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.dash .field__error {
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dash .field-grid {
+  align-items: start;
+  gap: 14px 16px;
+}
+
+.dash input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.dash select,
+.dash textarea {
+  inline-size: 100%;
+  min-block-size: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.4;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash textarea {
+  min-block-size: 76px;
+  resize: vertical;
+}
+
+.dash input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+.dash select:focus,
+.dash textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.dash input:user-invalid,
+.dash select:user-invalid,
+.dash textarea:user-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.dash input::placeholder,
+.dash textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dash input[type='checkbox'],
+.dash input[type='radio'] {
+  inline-size: 16px;
+  block-size: 16px;
+  min-inline-size: 16px;
+  min-block-size: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dash .checkbox-label {
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+.dash details {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.dash summary {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Sakelar preferensi. */
+.dash .switch input[type='checkbox'] {
+  inline-size: 40px;
+  block-size: 22px;
+  min-block-size: 22px;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+}
+
+.dash .switch input[type='checkbox']::before {
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 16px;
+  block-size: 16px;
+  background: #fff;
+}
+
+.dash .switch input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.dash .switch input[type='checkbox']:checked::before {
+  transform: translateX(18px);
+}
+
+.dash .setting-row {
+  padding: 9px 0;
+}
+
+.dash .setting-row__label {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dash .setting-row__help {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.dash .setting-row + .setting-row {
+  border-block-start: 1px solid var(--border);
+}
+
+.dash .saved-flag {
+  padding: 3px 8px;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+

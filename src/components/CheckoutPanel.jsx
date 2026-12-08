@@ -4,6 +4,7 @@ import { ADD_ONS, createAddOnState, formatPrice } from '../data/products.js'
 import { calculateTotals, orderLineKey } from '../data/orderTotals.js'
 import EmptyState from './EmptyState.jsx'
 import { fileToProofDataUrl } from '../utils/imageUpload.js'
+import { copyText } from '../utils/clipboard.js'
 
 // Form checkout yang sama dipakai di /paket (pelanggan) dan dashboard Pesanan (admin).
 export default function CheckoutPanel({
@@ -19,6 +20,7 @@ export default function CheckoutPanel({
   const [proof, setProof] = useState(null)
   const [proofError, setProofError] = useState(null)
   const [addOns, setAddOns] = useState(createAddOnState)
+  const [accountCopied, setAccountCopied] = useState(false)
   const proofInputRef = useRef(null)
   const bank = settings.bank
   const totals = calculateTotals(lines, addOns)
@@ -43,6 +45,12 @@ export default function CheckoutPanel({
       setProof(null)
       setProofError('failed')
     }
+  }
+
+  async function handleCopyAccount() {
+    const copied = await copyText(bank.accountNumber)
+    setAccountCopied(copied)
+    if (copied) window.setTimeout(() => setAccountCopied(false), 1800)
   }
 
   function handleSubmit(event) {
@@ -241,7 +249,17 @@ export default function CheckoutPanel({
 
         <div className="bank">
           <p className="bank__bank">{bank.bankName}</p>
-          <p className="bank__number">{bank.accountNumber}</p>
+          <div className="bank__number-row">
+            <p className="bank__number">{bank.accountNumber}</p>
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm bank__copy"
+              onClick={handleCopyAccount}
+              aria-label={`Salin nomor rekening ${bank.accountNumber}`}
+            >
+              {accountCopied ? 'Tersalin' : 'Salin nomor'}
+            </button>
+          </div>
           <p className="bank__holder">a/n {bank.accountHolder}</p>
           <div className="bank__amount">
             <span>Down payment 30%</span>

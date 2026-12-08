@@ -6,7 +6,7 @@ import Field from '../components/Field.jsx'
 import FilterBar from '../components/FilterBar.jsx'
 import Icon from '../components/Icon.jsx'
 import PageHead from '../components/PageHead.jsx'
-import { DASHBOARD_PATHS as D } from '../routes/paths.js'
+import { DASHBOARD_PATHS as D, dashboardPath, projectPath } from '../routes/paths.js'
 
 const WEEKDAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
 const KIND_LABELS = {
@@ -61,7 +61,7 @@ export default function Calendar() {
         date: String(order.date).slice(0, 10),
         title: order.id,
         detail: order.customer?.name || 'Pemesan',
-        to: `${D.root}/${D.orders}`,
+        to: dashboardPath(D.orders),
       }))
     const fromExpenses = expenses
       .filter((expense) => Boolean(expense.date))
@@ -71,7 +71,7 @@ export default function Calendar() {
         date: String(expense.date).slice(0, 10),
         title: expense.label,
         detail: expense.category || 'Pengeluaran',
-        to: `${D.root}/${D.finance}`,
+        to: dashboardPath(D.finance),
       }))
     const fromProjects = projects
       .map((project) => ({ project, day: eventDay(project) }))
@@ -82,7 +82,7 @@ export default function Calendar() {
         date: day,
         title: project.name,
         detail: project.location || project.category || 'Acara',
-        to: `/proyek/${project.id}`,
+        to: projectPath(project.id),
       }))
     return [...fromOrders, ...fromExpenses, ...fromProjects].filter(
       (item) => kindFilter === 'Semua' || item.kind === kindFilter,
@@ -124,7 +124,7 @@ export default function Calendar() {
         title="Kalender"
         subtitle="Pesanan, pengeluaran, dan Acara dalam satu tampilan bulanan. Pilih tanggal untuk melihat rinciannya."
         actions={
-          <Link className="btn btn--ghost" to={`${D.root}/${D.orders}`}>
+          <Link className="btn btn--ghost" to={dashboardPath(D.orders)}>
             Lihat pesanan
           </Link>
         }

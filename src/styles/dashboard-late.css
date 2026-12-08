@@ -855,8 +855,16 @@
     border-radius: 10px;
   }
 
+  .bank__number-row {
+    grid-template-columns: 1fr;
+  }
+
   .bank__number {
     font-size: 20px;
+  }
+
+  .bank__copy {
+    justify-self: start;
   }
 
   .bank__amount {

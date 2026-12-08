@@ -113,8 +113,7 @@ export default function Home() {
     .map((slide) => `${slide.id ?? ''}:${slide.image ?? ''}:${slide.video ?? ''}`)
     .join('|')
 
-  const tiles = projects.map(toProjectTile)
-  const work = [tiles[0], tiles[4], tiles[1], tiles[6]].filter(Boolean)
+  const work = projects.map(toProjectTile)
 
   const occasions = [
     {
@@ -362,14 +361,34 @@ export default function Home() {
           </Link>
         </div>
         <div className="wf-cards">
-          <div className="wf-pair">
-            <WorkCard project={work[0]} number={1} variant="l" />
-            <WorkCard project={work[1]} number={2} variant="s" />
-          </div>
-          <div className="wf-pair">
-            <WorkCard project={work[2]} number={3} variant="s" />
-            <WorkCard project={work[3]} number={4} variant="l" />
-          </div>
+          {Array.from({ length: Math.ceil(work.length / 2) }, (_, pairIndex) => (
+            <div className="wf-pair" key={pairIndex}>
+              {work.slice(pairIndex * 2, pairIndex * 2 + 2).map((project, cardIndex) => {
+                const number = pairIndex * 2 + cardIndex + 1
+                const variant = number % 2 === 1 ? 'l' : 's'
+
+                if (pairIndex % 2 === 1) {
+                  return (
+                    <WorkCard
+                      project={project}
+                      number={number}
+                      variant={variant === 'l' ? 's' : 'l'}
+                      key={project.id}
+                    />
+                  )
+                }
+
+                return (
+                  <WorkCard
+                    project={project}
+                    number={number}
+                    variant={variant}
+                    key={project.id}
+                  />
+                )
+              })}
+            </div>
+          ))}
         </div>
       </section>
 

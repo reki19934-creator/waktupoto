@@ -26,11 +26,12 @@ export default function Layout() {
       <a className="skip-link" href="#main">
         Lompat ke konten
       </a>
-      {!isLinktree && <GlobalNav />}
+      {/* Dashboard memakai sidebar sendiri; navbar/footer publik tidak diulang. */}
+      {!isLinktree && !isDashboard && <GlobalNav />}
       <main id="main" className={`main${pathname === '/' ? ' main--home' : ''}${isLinktree ? ' main--linktree' : ''}`}>
         <Outlet />
       </main>
-      {!isLinktree && <Footer />}
+      {!isLinktree && !isDashboard && <Footer />}
     </div>
   )
 }

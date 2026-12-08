@@ -18,3 +18,6 @@
 @import "./public-pages.css";
 @import "./overrides.css";
 @import "./dashboard-late.css";
+/* Tema dashboard Modernize/Vena — diimpor terakhir agar menjadi lapisan final.
+   Semua selector dibatasi .dash sehingga halaman publik tidak berubah. */
+@import "./dashboard-modernize.css";

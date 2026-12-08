@@ -55,7 +55,20 @@ export default function Paket() {
     const order = placeOrder({ lines: cartLines, addOns, total: totals.total, proof, customer })
     clearCart()
     setCheckoutOpen(false)
-    setStatus({ id: order.id, name: customer.name })
+    setStatus({ order, customer })
+  }
+
+  function isInCart(product) {
+    return cartLines.some((line) => line.productId === product.id)
+  }
+
+  function togglePackage(product) {
+    if (isInCart(product)) {
+      const line = cartLines.find((item) => item.productId === product.id)
+      if (line) removeFromCart(product.id, line)
+    } else {
+      addToCart(product.id, { qty: 1 })
+    }
   }
 
   return (
@@ -73,22 +86,47 @@ export default function Paket() {
       />
 
       {status && (
-        <section className="pkg-success pf-reveal" role="status" aria-live="polite">
-          <h2>Terima kasih, {status.name || 'tamu'}.</h2>
+        <section className="pkg-success pkg-invoice pf-reveal" role="status" aria-live="polite">
+          <div className="pkg-invoice__head">
+            <div>
+              <p className="pd-eyebrow">Pesanan berhasil dibuat</p>
+              <h2>Invoice {status.order.id}</h2>
+            </div>
+            <strong>{status.order.status}</strong>
+          </div>
           <p>
-            Pesanan <strong>{status.id}</strong> sudah kami terima beserta bukti transfernya.
+            Terima kasih, {status.customer?.name || 'tamu'}. Bukti transfer sudah diterima.
             Admin akan memverifikasi pembayaran sebelum pesanan disetujui.
           </p>
-          <div className="checkout-success__actions">
+          <dl className="pkg-invoice__summary">
+            <div><dt>Tanggal</dt><dd>{status.order.date}</dd></div>
+            <div><dt>Nama</dt><dd>{status.customer?.name || '-'}</dd></div>
+            <div><dt>Lokasi</dt><dd>{status.customer?.address || '-'}, {status.customer?.city || '-'}</dd></div>
+          </dl>
+          <div className="pkg-invoice__items">
+            {(status.order.items || []).map((item, index) => (
+              <div key={`${item}-${index}`}><span>{item}</span></div>
+            ))}
+          </div>
+          <dl className="pkg-invoice__totals">
+            <div><dt>Subtotal</dt><dd>{formatPrice(status.order.totals?.subtotal ?? status.order.total)}</dd></div>
+            <div><dt>DP 30%</dt><dd>{formatPrice(status.order.totals?.dp ?? Math.ceil(status.order.total * 0.3))}</dd></div>
+            <div><dt>Sisa pelunasan</dt><dd>{formatPrice(status.order.totals?.remaining ?? status.order.total * 0.7)}</dd></div>
+            <div className="pkg-invoice__total"><dt>Total</dt><dd>{formatPrice(status.order.total)}</dd></div>
+          </dl>
+          <div className="checkout-success__actions pkg-invoice__actions">
             <a
               className="btn"
-              href={waLink(`Halo ${BUSINESS_NAME}, saya ingin menanyakan pesanan ${status.id}.`)}
+              href={waLink(`Halo ${BUSINESS_NAME}, saya sudah konfirmasi pesanan ${status.order.id}.\nNama: ${status.customer?.name || '-'}\nPaket: ${(status.order.items || []).join(', ')}\nTotal: ${formatPrice(status.order.total)}\nLokasi: ${status.customer?.address || '-'}, ${status.customer?.city || '-'}`)}
               target="_blank"
               rel="noreferrer"
             >
-              Tanya via WhatsApp
+              Konfirmasi via WhatsApp
             </a>
-            <button type="button" className="btn btn--ghost" onClick={() => setStatus(null)}>
+            <button type="button" className="btn btn--ghost" onClick={() => window.print()}>
+              Unduh / Simpan PDF
+            </button>
+            <button type="button" className="link-btn" onClick={() => setStatus(null)}>
               Pilih paket lagi
             </button>
           </div>
@@ -194,7 +232,34 @@ export default function Paket() {
             onSubmit={handleSubmit}
             onChangeQty={(line, qty) => updateQty(line.productId, line, qty)}
             onRemoveLine={(line) => removeFromCart(line.productId, line)}
-          />
+          >
+            <fieldset className="repeat">
+              <legend className="repeat__legend">Pilih paket lain</legend>
+              <p className="repeat__note">Centang atau hapus paket langsung dari form checkout.</p>
+              <ul className="pick-list">
+                {products.map((product) => (
+                  <li key={product.id} className="pick-item">
+                    <input
+                      id={`checkout-pick-${product.id}`}
+                      name={`checkout-pick-${product.id}`}
+                      type="checkbox"
+                      checked={isInCart(product)}
+                      onChange={() => togglePackage(product)}
+                    />
+                    <label htmlFor={`checkout-pick-${product.id}`} className="pick-item__label">
+                      <img src={product.image} alt="" loading="lazy" />
+                      <span>{product.name} · {formatPrice(product.price)}</span>
+                    </label>
+                    {isInCart(product) ? (
+                      <span className="pick-item__selected">Dipilih</span>
+                    ) : (
+                      <span />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          </CheckoutPanel>
         </div>
       </ModalShell>
     </div>

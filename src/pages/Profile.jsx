@@ -8,6 +8,8 @@ import Field from '../components/Field.jsx'
 import FieldGrid from '../components/FieldGrid.jsx'
 import MiniStats from '../components/MiniStats.jsx'
 import PageHead from '../components/PageHead.jsx'
+import ImageUpload from '../components/ImageUpload.jsx'
+import { DASHBOARD_PATHS as D, dashboardPath } from '../routes/paths.js'
 
 export default function Profile() {
   const { profile, setProfile, orders } = useStore()
@@ -47,7 +49,7 @@ export default function Profile() {
         subtitle="Identitas pengelola yang dipakai pada faktur dan pesan WhatsApp."
         actions={
           <div className="row-actions">
-            <Link className="btn btn--ghost" to="/dashboard/settings">
+            <Link className="btn btn--ghost" to={dashboardPath(D.settings)}>
               Pengaturan
             </Link>
           </div>
@@ -56,9 +58,13 @@ export default function Profile() {
 
       <div className="profile">
         <section className="profile__card" aria-label="Akun">
-          <div className="avatar" aria-hidden="true">
-            {initials}
-          </div>
+          {profile.logo ? (
+            <img className="avatar avatar--logo" src={profile.logo} alt="Logo Waktu Foto" />
+          ) : (
+            <div className="avatar" aria-hidden="true">
+              {initials}
+            </div>
+          )}
           <div>
             <p className="profile__name">{profile.name}</p>
             <p className="profile__email">{profile.email}</p>
@@ -120,6 +126,27 @@ export default function Profile() {
                 required
               />
             </Field>
+            <ImageUpload
+              id="pf-logo"
+              label="Logo"
+              value={draft.logo ?? ''}
+              onChange={(logo) => {
+                setDraft((d) => ({ ...d, logo }))
+                setSaved(false)
+              }}
+              full
+            />
+            <ImageUpload
+              id="pf-signature"
+              label="Tanda tangan"
+              value={draft.signature ?? ''}
+              onChange={(signature) => {
+                setDraft((d) => ({ ...d, signature }))
+                setSaved(false)
+              }}
+              full
+              hint="PNG transparan untuk hasil tanda tangan paling rapi."
+            />
           </FieldGrid>
           <div className="panel__actions">
             <button type="button" className="btn btn--ghost" onClick={handleCancel}>
@@ -145,7 +172,7 @@ export default function Profile() {
             : `Anda memiliki ${orders.length} pesanan dalam riwayat.`}
         </p>
         <div className="panel__actions">
-          <Link to="/dashboard/orders" className="btn btn--ghost btn--sm">
+          <Link to={dashboardPath(D.orders)} className="btn btn--ghost btn--sm">
             Kelola pesanan
           </Link>
         </div>

@@ -1,0 +1,218 @@
+/* ---------- 3. Kepala halaman ---------- */
+
+.dash__content {
+  min-inline-size: 0;
+}
+
+.dash .page {
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+}
+
+.dash .page-head {
+  align-items: center;
+  gap: 10px 16px;
+  margin-block-end: 14px;
+}
+
+.dash .page-head > div:first-child {
+  min-inline-size: 0;
+}
+
+.dash .pd-eyebrow {
+  margin: 0 0 2px;
+  color: var(--text-secondary);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.dash .page-title {
+  margin: 0 0 2px;
+  color: var(--text);
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.dash .page-sub {
+  max-inline-size: none;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.dash .row-actions,
+.dash .page-head__actions {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash .subhead {
+  margin: 14px 0 8px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dash .section-title {
+  margin-block-end: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- 4. Panel, kartu, statistik ---------- */
+
+.dash .panel {
+  margin-block-end: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dash .panel__head {
+  gap: 8px 12px;
+  margin-block-end: 10px;
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--border);
+}
+
+.dash .panel__title,
+.dash .panel__head .panel__title {
+  margin-block-end: 2px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.dash .panel__note,
+.dash .panel__head .panel__note {
+  margin-block-end: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dash .panel__actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+}
+
+.dash .overview__stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.dash .overview__stats .stat,
+.dash .stat {
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dash .stat--accent,
+.dash .overview__stats .stat--accent {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  box-shadow: none;
+}
+
+.dash .stat__value {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.dash .stat--accent .stat__value {
+  color: var(--accent-hover);
+}
+
+.dash .stat__label {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.dash .mini-stats {
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.dash .mini-stat {
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+
+.dash .mini-stat span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.dash .mini-stat strong {
+  color: var(--text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.dash .empty-state {
+  padding: 24px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.dash .empty-state__title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dash .empty-state__desc {
+  margin-block-start: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.dash .empty-state__action {
+  margin-block-start: 12px;
+}
+
+.dash .notice {
+  margin-block-end: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dash .notice--pending {
+  background: #fffbeb;
+  color: #92400e;
+}
+
